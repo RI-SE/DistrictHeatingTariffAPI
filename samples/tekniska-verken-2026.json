@@ -1,0 +1,444 @@
+{
+  "tariffs": [
+    {
+      "id": "f18a4364-43ca-5099-b0ae-02bec1c3dd38",
+      "name": "Linköping business – conventional network",
+      "description": "All four published demand brackets in one tariff: 5–50, 51–250, 251–1000 and 1001+ kW. operatorBillingSignatureKw(main) is the operator-normalized demand used for integer bracket selection; fractional rounding is not inferred. Product eligibility requires at least 5 kW. Source: https://www.tekniskaverken.se/foretag/fjarrvarme/priser TieredPrice follows feature/tiered-prices at d77f03ae832ad7f5f4709f57ffa9639c73f754c0. Sample UUIDs, product and publication timestamp are not operator-issued; sources and limitations are in samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "Tekniska verken i Linköping AB (publ)",
+      "companyOrgNo": "556004-9727",
+      "product": "heat.consume.tekniska-verken.linkoping.business.conventional",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "e975025c-80a1-59c7-bd51-eeeb88b54eb4",
+        "name": "Fixed prices",
+        "description": "",
+        "costFunction": "sum(price(c))",
+        "components": [
+          {
+            "id": "33ddc0a2-770e-5b43-9764-6e8d8d9dc450",
+            "name": "Annual fixed fee",
+            "description": "All published integer demand brackets. First tier begins at 0 under TieredPrice, but the product starts at 5 kW. Use the same externally operator-normalized signature basis for fixed and power tiers. Billing signature is the average of the latest two annual signatures evaluated at -17.6 °C; daily energy / 24 hours is related to outdoor temperature during November-March.",
+            "type": "public",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "currency": "SEK",
+              "tierUnit": "kW",
+              "tierBasis": "operatorBillingSignatureKw(main)",
+              "tierMode": "stepped",
+              "tiers": [
+                {
+                  "fromIncluding": 0,
+                  "priceExVat": 1415,
+                  "priceIncVat": 1768.75
+                },
+                {
+                  "fromIncluding": 51,
+                  "priceExVat": 4400,
+                  "priceIncVat": 5500.0
+                },
+                {
+                  "fromIncluding": 251,
+                  "priceExVat": 27410,
+                  "priceIncVat": 34262.5
+                },
+                {
+                  "fromIncluding": 1001,
+                  "priceExVat": 153385,
+                  "priceIncVat": 191731.25
+                }
+              ]
+            },
+            "pricedPeriod": "P1Y"
+          }
+        ]
+      },
+      "energyPrice": {
+        "id": "3b21d0b3-47dc-539b-83f4-87c7e6a43624",
+        "name": "Energy prices",
+        "description": "",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "8e020dd7-86be-5b94-8e9c-f816ff85f52c",
+            "name": "Heat energy 2026-01-01 to 2026-03-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-03-01"
+            },
+            "price": {
+              "priceExVat": 531,
+              "priceIncVat": 663.75,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "e4aa63c6-22bd-52b0-ae17-8f828316c628",
+            "name": "Heat energy 2026-03-01 to 2026-05-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_1",
+            "validPeriod": {
+              "fromIncluding": "2026-03-01",
+              "toExcluding": "2026-05-01"
+            },
+            "price": {
+              "priceExVat": 358,
+              "priceIncVat": 447.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "2a5029c7-b26b-5504-84e9-8f38928bf730",
+            "name": "Heat energy 2026-05-01 to 2026-10-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_2",
+            "validPeriod": {
+              "fromIncluding": "2026-05-01",
+              "toExcluding": "2026-10-01"
+            },
+            "price": {
+              "priceExVat": 104,
+              "priceIncVat": 130.0,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "4d2ee930-f9cd-57c6-9711-823a6afb6e9f",
+            "name": "Heat energy 2026-10-01 to 2026-12-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_3",
+            "validPeriod": {
+              "fromIncluding": "2026-10-01",
+              "toExcluding": "2026-12-01"
+            },
+            "price": {
+              "priceExVat": 358,
+              "priceIncVat": 447.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "bab5f551-8965-57ff-992a-d694f995df97",
+            "name": "Heat energy 2026-12-01 to 2027-01-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_4",
+            "validPeriod": {
+              "fromIncluding": "2026-12-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 531,
+              "priceIncVat": 663.75,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "ab882382-16b8-58db-992a-4125dbf1ce8e",
+        "name": "Power prices",
+        "description": "Annual SEK/kW whole-demand rate, not a monthly or progressive rate. operatorBillingSignatureKw(main) and billingDays() are sample-specific external operator inputs; the source uses days/365 in 2026.",
+        "costFunction": "operatorBillingSignatureKw(main)*price(main)*billingDays()/365",
+        "components": [
+          {
+            "id": "d2db8562-4b80-59ad-a04f-12623c668160",
+            "name": "Annual demand charge",
+            "description": "All published integer demand brackets. First tier begins at 0 under TieredPrice, but the product starts at 5 kW. Use the same externally operator-normalized signature basis for fixed and power tiers. Billing signature is the average of the latest two annual signatures evaluated at -17.6 °C; daily energy / 24 hours is related to outdoor temperature during November-March.",
+            "type": "peak",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "currency": "SEK",
+              "tierUnit": "kW",
+              "tierBasis": "operatorBillingSignatureKw(main)",
+              "tierMode": "volume",
+              "tiers": [
+                {
+                  "fromIncluding": 0,
+                  "priceExVat": 1225,
+                  "priceIncVat": 1531.25
+                },
+                {
+                  "fromIncluding": 51,
+                  "priceExVat": 1165,
+                  "priceIncVat": 1456.25
+                },
+                {
+                  "fromIncluding": 251,
+                  "priceExVat": 1075,
+                  "priceIncVat": 1343.75
+                },
+                {
+                  "fromIncluding": 1001,
+                  "priceExVat": 950,
+                  "priceIncVat": 1187.5
+                }
+              ]
+            },
+            "unit": "kW"
+          }
+        ]
+      },
+      "efficiencyPrice": {
+        "id": "a39d63d4-5261-561f-bfe3-cee2fbe51c67",
+        "name": "Efficiency prices",
+        "description": "Conventional-network 2026 flow rate, October-April. The separate low-temperature network rate is 2.67 SEK/m³ and is not part of this product.",
+        "costFunction": "sum(volume(c)*price(c))",
+        "components": [
+          {
+            "id": "2d06af5e-2199-5177-aecd-d37c415df298",
+            "name": "Heating-medium flow fee",
+            "description": "Conventional-network 2026 flow rate, October-April. The separate low-temperature network rate is 2.67 SEK/m³ and is not part of this product.",
+            "type": "public",
+            "reference": "flow_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-05-01"
+            },
+            "price": {
+              "priceExVat": 5.35,
+              "priceIncVat": 6.6875,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          },
+          {
+            "id": "2a38eb95-82be-5fa9-b008-2858de49520c",
+            "name": "Heating-medium flow fee",
+            "description": "Conventional-network 2026 flow rate, October-April. The separate low-temperature network rate is 2.67 SEK/m³ and is not part of this product.",
+            "type": "public",
+            "reference": "flow_1",
+            "validPeriod": {
+              "fromIncluding": "2026-10-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 5.35,
+              "priceIncVat": 6.6875,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "77291a91-de83-5c2d-ac54-6554f3ca0978",
+      "name": "Linköping villa – ordinary contract",
+      "description": "Annual fee max(6900, 1350 + 370*W) SEK including VAT, where W is previous December-February MWh, normal-year-corrected using SMHI. No separate demand or heating-medium flow charge. Source: https://www.tekniskaverken.se/privat/fjarrvarme/priser Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "Tekniska verken i Linköping AB (publ)",
+      "companyOrgNo": "556004-9727",
+      "product": "heat.consume.tekniska-verken.linkoping.villa.ordinary",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "0864e478-b160-5d69-b4e0-76ede133ad8e",
+        "name": "Fixed prices",
+        "description": "Constant annual minimum plus graduated increment. price(winter) resolves to the average tier rate over the previous-winter quantity as defined by TieredPrice, so multiplying by that quantity charges only its portion above 15 MWh. normalizedPreviousWinterMWh() and billingDays() are external sample-specific inputs.",
+        "costFunction": "(price(base)+normalizedPreviousWinterMWh()*price(winter))*billingDays()/365",
+        "components": [
+          {
+            "id": "dd2d97eb-9cc9-5062-8e1f-c696a91e9066",
+            "name": "Minimum annual fee",
+            "description": "Minimum annual fee 6900 SEK including VAT.",
+            "type": "public",
+            "reference": "base",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 5520,
+              "priceIncVat": 6900,
+              "currency": "SEK"
+            },
+            "pricedPeriod": "P1Y"
+          },
+          {
+            "id": "e70b2076-da8f-5ce6-aa71-9a3c12cf2473",
+            "name": "Annual fee above 15 previous-winter MWh",
+            "description": "Graduated annual-fee increment: first 15 normalized previous December-February MWh at zero, excess MWh at 370 SEK including VAT. Not a charge on current-period heat. With the minimum fee this equals max(6900,1350+370*W) SEK including VAT.",
+            "type": "public",
+            "reference": "winter",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "currency": "SEK",
+              "tierUnit": "MWh",
+              "tierBasis": "normalizedPreviousWinterMWh()",
+              "tierMode": "graduated",
+              "tiers": [
+                {
+                  "fromIncluding": 0,
+                  "priceExVat": 0,
+                  "priceIncVat": 0
+                },
+                {
+                  "fromIncluding": 15,
+                  "priceExVat": 296,
+                  "priceIncVat": 370
+                }
+              ]
+            },
+            "pricedPeriod": "P1Y"
+          }
+        ]
+      },
+      "energyPrice": {
+        "id": "02acc51d-21f2-53a9-a260-fe66fd4bcda5",
+        "name": "Energy prices",
+        "description": "",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "d029554b-0a08-59d2-b518-f4f3071ecd97",
+            "name": "Heat energy 2026-01-01 to 2026-03-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-03-01"
+            },
+            "price": {
+              "priceExVat": 797.6,
+              "priceIncVat": 997,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "e0d67b16-9ab3-578a-bb39-b3fea38d1daf",
+            "name": "Heat energy 2026-03-01 to 2026-05-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_1",
+            "validPeriod": {
+              "fromIncluding": "2026-03-01",
+              "toExcluding": "2026-05-01"
+            },
+            "price": {
+              "priceExVat": 613.6,
+              "priceIncVat": 767,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "bb3eb228-8728-5d8a-91db-1597250fdc45",
+            "name": "Heat energy 2026-05-01 to 2026-10-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_2",
+            "validPeriod": {
+              "fromIncluding": "2026-05-01",
+              "toExcluding": "2026-10-01"
+            },
+            "price": {
+              "priceExVat": 104.0,
+              "priceIncVat": 130,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "83016306-a43f-5b77-9bbf-c11c5ff96f2c",
+            "name": "Heat energy 2026-10-01 to 2026-12-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_3",
+            "validPeriod": {
+              "fromIncluding": "2026-10-01",
+              "toExcluding": "2026-12-01"
+            },
+            "price": {
+              "priceExVat": 613.6,
+              "priceIncVat": 767,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "4df50330-7a12-58f2-836f-8bd18f22fe8c",
+            "name": "Heat energy 2026-12-01 to 2027-01-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_4",
+            "validPeriod": {
+              "fromIncluding": "2026-12-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 797.6,
+              "priceIncVat": 997,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "ec777fc0-4b98-54be-bf22-27f9960fd042",
+        "name": "Power prices",
+        "description": "No separate charge listed for this product.",
+        "costFunction": "sum(peak(c)*price(c))",
+        "components": []
+      },
+      "efficiencyPrice": {
+        "id": "1670759c-132f-519e-8dad-65c4c54809c9",
+        "name": "Efficiency prices",
+        "description": "No separate charge listed for this product.",
+        "costFunction": "sum(volume(c)*price(c))",
+        "components": []
+      }
+    }
+  ],
+  "calendarPatterns": []
+}

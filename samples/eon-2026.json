@@ -1,0 +1,399 @@
+{
+  "tariffs": [
+    {
+      "id": "99b9eb6c-671f-5d13-b330-1b28fbbee693",
+      "name": "Malmö/Burlöv business – residential-buildings",
+      "description": "2026 normal tariff; no separate fixed charge listed. Monthly demand rate, not annual. Source: https://www.eon.se/content/dam/eon-se/swe-documents/swe-jamfor-fjarrvarmepriser-malmo-2026.pdf Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "E.ON Energiinfrastruktur AB",
+      "companyOrgNo": "556146-1814",
+      "product": "heat.consume.eon.malmo-burlov.business.residential-buildings",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "27348f57-af14-5750-bf1a-ba8d33ba9663",
+        "name": "Fixed prices",
+        "description": "",
+        "costFunction": "sum(price(c))",
+        "components": []
+      },
+      "energyPrice": {
+        "id": "9a3b0b32-e1ec-5f4f-a0a5-eda5a904d073",
+        "name": "Energy prices",
+        "description": "",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "1badabf5-07da-54e8-bb93-cf175deff40c",
+            "name": "Heat energy 2026-01-01 to 2026-04-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-04-01"
+            },
+            "price": {
+              "priceExVat": 618,
+              "priceIncVat": 772.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "f9e898d8-64cb-56db-81d8-eb4b4d46b328",
+            "name": "Heat energy 2026-04-01 to 2026-11-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_1",
+            "validPeriod": {
+              "fromIncluding": "2026-04-01",
+              "toExcluding": "2026-11-01"
+            },
+            "price": {
+              "priceExVat": 210,
+              "priceIncVat": 262.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "ebe74d15-e323-5797-8721-b5c012bc2da0",
+            "name": "Heat energy 2026-11-01 to 2027-01-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_2",
+            "validPeriod": {
+              "fromIncluding": "2026-11-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 618,
+              "priceIncVat": 772.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "4fec788f-5118-54da-9329-b3dabd4c6d7c",
+        "name": "Power prices",
+        "description": "signatureDemandKw(main) is an externally supplied operator billing basis, not an API function. This rate is monthly and must not be divided by 12.",
+        "costFunction": "signatureDemandKw(main)*price(main)",
+        "components": [
+          {
+            "id": "0e82d977-6ff3-529c-ae13-ff949a60a578",
+            "name": "Monthly demand charge",
+            "description": "Monthly SEK/kW rate. Operator normally determines demand from the property heat-demand signature at -8 °C; not a monthly measured peak.",
+            "type": "peak",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 101.43,
+              "priceIncVat": 126.7875,
+              "currency": "SEK"
+            },
+            "unit": "kW"
+          }
+        ]
+      },
+      "efficiencyPrice": {
+        "id": "89cacf40-4a59-582d-b4ef-5100017c2664",
+        "name": "Efficiency prices",
+        "description": "Base flow price, multiplied by 0.02*(monthly mean supply temperature in Celsius - 60)+0.2. Supply temperature is an external sample-specific input, not return temperature. A lower bound is not inferred from another operator tariff.",
+        "costFunction": "sum(volume(c)*price(c)*(0.02*(monthlySupplyTemperature(c)-60)+0.2))",
+        "components": [
+          {
+            "id": "d355db08-5cf0-52b6-81ee-c33d09134847",
+            "name": "Heating-medium flow fee",
+            "description": "Base flow price, multiplied by 0.02*(monthly mean supply temperature in Celsius - 60)+0.2. Supply temperature is an external sample-specific input, not return temperature. A lower bound is not inferred from another operator tariff.",
+            "type": "public",
+            "reference": "flow_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 9.39,
+              "priceIncVat": 11.7375,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "d3fcbac3-64e7-5cbb-b4cd-95300dcbc2e5",
+      "name": "Malmö/Burlöv business – other-properties",
+      "description": "2026 normal tariff; no separate fixed charge listed. Monthly demand rate, not annual. Source: https://www.eon.se/content/dam/eon-se/swe-documents/swe-jamfor-fjarrvarmepriser-malmo-2026.pdf Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "E.ON Energiinfrastruktur AB",
+      "companyOrgNo": "556146-1814",
+      "product": "heat.consume.eon.malmo-burlov.business.other-properties",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "4a8400c7-59e3-59eb-9780-b2eb92da6492",
+        "name": "Fixed prices",
+        "description": "",
+        "costFunction": "sum(price(c))",
+        "components": []
+      },
+      "energyPrice": {
+        "id": "350d34c7-f389-5670-a074-635562dbe1a7",
+        "name": "Energy prices",
+        "description": "",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "79bb8dbe-810f-5239-b668-090cafaa4480",
+            "name": "Heat energy 2026-01-01 to 2026-04-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-04-01"
+            },
+            "price": {
+              "priceExVat": 618,
+              "priceIncVat": 772.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "16a7871c-ba78-5deb-995d-9dc610d5a36e",
+            "name": "Heat energy 2026-04-01 to 2026-11-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_1",
+            "validPeriod": {
+              "fromIncluding": "2026-04-01",
+              "toExcluding": "2026-11-01"
+            },
+            "price": {
+              "priceExVat": 210,
+              "priceIncVat": 262.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "8611f89b-a27f-50e4-b801-a4d9741d4648",
+            "name": "Heat energy 2026-11-01 to 2027-01-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_2",
+            "validPeriod": {
+              "fromIncluding": "2026-11-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 618,
+              "priceIncVat": 772.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "5b26ef7a-95e9-52de-ac09-986f96aaef7b",
+        "name": "Power prices",
+        "description": "signatureDemandKw(main) is an externally supplied operator billing basis, not an API function. This rate is monthly and must not be divided by 12.",
+        "costFunction": "signatureDemandKw(main)*price(main)",
+        "components": [
+          {
+            "id": "7ab86e1f-c63c-5669-84ce-eaf9c51ea7fd",
+            "name": "Monthly demand charge",
+            "description": "Monthly SEK/kW rate. Operator normally determines demand from the property heat-demand signature at -8 °C; not a monthly measured peak.",
+            "type": "peak",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 95.1,
+              "priceIncVat": 118.875,
+              "currency": "SEK"
+            },
+            "unit": "kW"
+          }
+        ]
+      },
+      "efficiencyPrice": {
+        "id": "6b76c6f3-16c2-5cd5-8f53-9b04b773fe6d",
+        "name": "Efficiency prices",
+        "description": "Base flow price, multiplied by 0.02*(monthly mean supply temperature in Celsius - 60)+0.2. Supply temperature is an external sample-specific input, not return temperature. A lower bound is not inferred from another operator tariff.",
+        "costFunction": "sum(volume(c)*price(c)*(0.02*(monthlySupplyTemperature(c)-60)+0.2))",
+        "components": [
+          {
+            "id": "fc133420-d65f-546d-892c-1276f3cd0633",
+            "name": "Heating-medium flow fee",
+            "description": "Base flow price, multiplied by 0.02*(monthly mean supply temperature in Celsius - 60)+0.2. Supply temperature is an external sample-specific input, not return temperature. A lower bound is not inferred from another operator tariff.",
+            "type": "public",
+            "reference": "flow_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 9.39,
+              "priceIncVat": 11.7375,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "396de71b-c7a7-54f2-9af7-2c8ada945f87",
+      "name": "Malmö villa – normal tariff",
+      "description": "Dated 2026 small-house tariff. The separate EIFS disclosure gives conflicting fixed and variable figures; this example follows the dated normal tariff, not the disclosure. Source: https://www.eon.se/content/dam/eon-se/swe-documents/swe-normalprislista-smahus-2026.pdf Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "E.ON Energiinfrastruktur AB",
+      "companyOrgNo": "556146-1814",
+      "product": "heat.consume.eon.malmo.villa.normal",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "b7ff6afa-3eec-5382-8918-6288bb15c2b1",
+        "name": "Fixed prices",
+        "description": "",
+        "costFunction": "sum(price(c))",
+        "components": [
+          {
+            "id": "bdd12102-5686-50be-be65-9a3f93f7a5d2",
+            "name": "Annual fixed fee",
+            "description": "Annual rate; allocate to monthly invoices according to the operator billing rules.",
+            "type": "public",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 4348.0,
+              "priceIncVat": 5435,
+              "currency": "SEK"
+            },
+            "pricedPeriod": "P1Y"
+          }
+        ]
+      },
+      "energyPrice": {
+        "id": "b39ed458-62b2-5c8c-b14a-3536d009362f",
+        "name": "Energy prices",
+        "description": "",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "87409c66-f0f2-525b-9196-5c5d376c81f6",
+            "name": "Heat energy 2026-01-01 to 2027-01-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 841.6,
+              "priceIncVat": 1052,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "6e663ddc-cf02-5960-a911-1a33b0a0dffa",
+        "name": "Power prices",
+        "description": "No separate charge listed for this product.",
+        "costFunction": "sum(peak(c)*price(c))",
+        "components": []
+      },
+      "efficiencyPrice": {
+        "id": "1abf3d89-5bf2-507c-8e45-6b9900af1ff9",
+        "name": "Efficiency prices",
+        "description": "operatorLevyEnabled(c), indicator(condition) and monthlyCoolingC(c) are sample-specific external inputs/functions, not API methods. Temperature difference is not a return-temperature deviation.",
+        "costFunction": "sum(volume(c)*price(c)*operatorLevyEnabled(c)*indicator(monthlyCoolingC(c)<10))",
+        "components": [
+          {
+            "id": "ae8ee72b-b1b2-5055-bdbf-86de78e8607a",
+            "name": "Conditional small-house flow fee",
+            "description": "E.ON reserves the right to apply this fee in November-March if monthly mean cooling (supply minus return temperature) is below 10 °C. Requires operator decision; not automatically billed on all flow.",
+            "type": "public",
+            "reference": "flow_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-04-01"
+            },
+            "price": {
+              "priceExVat": 2.4,
+              "priceIncVat": 3,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          },
+          {
+            "id": "fa90e635-229a-5608-9ad1-d0c63ae6e179",
+            "name": "Conditional small-house flow fee",
+            "description": "E.ON reserves the right to apply this fee in November-March if monthly mean cooling (supply minus return temperature) is below 10 °C. Requires operator decision; not automatically billed on all flow.",
+            "type": "public",
+            "reference": "flow_1",
+            "validPeriod": {
+              "fromIncluding": "2026-11-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 2.4,
+              "priceIncVat": 3,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          }
+        ]
+      }
+    }
+  ],
+  "calendarPatterns": []
+}
