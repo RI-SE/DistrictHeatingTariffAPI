@@ -1,0 +1,580 @@
+{
+  "tariffs": [
+    {
+      "id": "8e10d9cd-e87b-5944-b5e8-88cd2057bfbe",
+      "name": "Uppsala business – standard",
+      "description": "2026 normal price table. Spetsig applies when annual energy in MWh / maximum hourly-average demand in kW < 1.2 over May-April; standard is the ordinary product. Legal entity metadata is the current supplier as checked in December 2026, not a reconstruction of the supplier before the 2026 reorganisation. Seasonal and detailed billing methodology is supplementary current guidance and needs confirmation for the applicable 2026 contract. Sources: https://www.vattenfall.se/siteassets/2.-foretag/fjarrvarme/priser/prispolicy-och-prognos/prisandringsmodell-uppsala-2025.pdf and https://www.vattenfall.se/foretag/varme-kyla/fjarrvarme/priser/prismodell/ Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "Vattenfall Värme AB",
+      "companyOrgNo": "559551-2772",
+      "product": "heat.consume.vattenfall.uppsala.business.standard",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "708f1832-9fe2-52f4-b920-984581c71988",
+        "name": "Fixed prices",
+        "description": "No separate flat fixed charge listed; annual subscribed demand is in powerPrice.",
+        "costFunction": "sum(price(c))",
+        "components": []
+      },
+      "energyPrice": {
+        "id": "5da93294-73b3-5eff-a5c2-94121d34cc32",
+        "name": "Energy prices",
+        "description": "",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "41227363-6a8b-5402-b5bd-b8df9cb7f002",
+            "name": "Heat energy 2026-01-01 to 2026-04-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-04-01"
+            },
+            "price": {
+              "priceExVat": 809,
+              "priceIncVat": 1011.25,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "0f368bf4-2567-5a51-9093-ad2242fbf2e1",
+            "name": "Heat energy 2026-04-01 to 2026-05-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_1",
+            "validPeriod": {
+              "fromIncluding": "2026-04-01",
+              "toExcluding": "2026-05-01"
+            },
+            "price": {
+              "priceExVat": 545,
+              "priceIncVat": 681.25,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "02e901b1-f817-52ba-9daf-46c494679c61",
+            "name": "Heat energy 2026-05-01 to 2026-10-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_2",
+            "validPeriod": {
+              "fromIncluding": "2026-05-01",
+              "toExcluding": "2026-10-01"
+            },
+            "price": {
+              "priceExVat": 285,
+              "priceIncVat": 356.25,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "43173013-2c75-50b8-92e9-e0f658e375a3",
+            "name": "Heat energy 2026-10-01 to 2026-12-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_3",
+            "validPeriod": {
+              "fromIncluding": "2026-10-01",
+              "toExcluding": "2026-12-01"
+            },
+            "price": {
+              "priceExVat": 545,
+              "priceIncVat": 681.25,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "3d0d0062-f7da-59c7-bf10-a4d1d918aa60",
+            "name": "Heat energy 2026-12-01 to 2027-01-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_4",
+            "validPeriod": {
+              "fromIncluding": "2026-12-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 809,
+              "priceIncVat": 1011.25,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "48a3c20f-cb41-56e9-965b-c44ce35d8765",
+        "name": "Power prices",
+        "description": "sumDailySubscribedKw(c), newChargeableExcessKw(c) and daysInYear() are sample-specific external inputs/functions, not API methods. newChargeableExcessKw includes only unbilled events under the actual contract. Spetsig classification uses an hourly maximum; excess billing uses daily averages.",
+        "costFunction": "sumDailySubscribedKw(subscription)*price(subscription)/daysInYear()+newChargeableExcessKw(excess)*price(excess)",
+        "components": [
+          {
+            "id": "9f4cbedf-e8b7-51b0-a8c6-187129a2e254",
+            "name": "Annual subscribed demand",
+            "description": "Annual contracted demand rate. Use actual subscribed capacity effective on each billing day, including increases after an excess event. Annual apportionment by days is a sample convention; the 2026 price table does not confirm invoice apportionment.",
+            "type": "peak",
+            "reference": "subscription",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 1326,
+              "priceIncVat": 1657.5,
+              "currency": "SEK"
+            },
+            "unit": "kW"
+          },
+          {
+            "id": "1f67b781-d7ad-5a16-bdad-a32d3f91a94e",
+            "name": "One-off excess-demand event",
+            "description": "Bill only new chargeable excess events on the next invoice, not every month. Current guidance uses daily-average measured demand capped at recommended demand, minus current subscription, floored at zero. Subscription increases after the event, capped at recommended demand. No charge when subscription follows the operator recommendation.",
+            "type": "peak",
+            "reference": "excess",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 2651,
+              "priceIncVat": 3313.75,
+              "currency": "SEK"
+            },
+            "unit": "kW"
+          }
+        ]
+      },
+      "efficiencyPrice": {
+        "id": "0a192f06-0f58-5e3d-bf9b-4758b6ad6904",
+        "name": "Efficiency prices",
+        "description": "operatorFlowDeviationVolume(c) is externally supplied nonnegative chargeable deviation volume for each better/worse component, not volume(c) for all delivered water. The precise conversion from m³/MWh deviation to billed m³ remains unverified; these examples provide rates and input slots, not a reconstructed billing calculation.",
+        "costFunction": "sum(operatorFlowDeviationVolume(c)*price(c))",
+        "components": [
+          {
+            "id": "55581537-9b41-5a23-9aee-05da1ea183e7",
+            "name": "Flow better than network average",
+            "description": "October-April under supplementary current guidance. Rate applies to the operator-calculated deviation quantity, not all delivered water. Compare monthly facility m³/MWh with network average; exact conversion into billable deviation m³ is not verified. Better and worse quantities are nonnegative and mutually exclusive. Negative price is a credit.",
+            "type": "public",
+            "reference": "better_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-05-01"
+            },
+            "price": {
+              "priceExVat": -4,
+              "priceIncVat": -5.0,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          },
+          {
+            "id": "0ef2b58d-4b50-565d-9359-13e3ea69e63c",
+            "name": "Flow worse than network average",
+            "description": "October-April under supplementary current guidance. Rate applies to the operator-calculated deviation quantity, not all delivered water. Compare monthly facility m³/MWh with network average; exact conversion into billable deviation m³ is not verified. Better and worse quantities are nonnegative and mutually exclusive. Negative price is a credit.",
+            "type": "public",
+            "reference": "worse_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-05-01"
+            },
+            "price": {
+              "priceExVat": 6,
+              "priceIncVat": 7.5,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          },
+          {
+            "id": "73f5d641-f6b9-58bc-af24-584da8efb787",
+            "name": "Flow better than network average",
+            "description": "October-April under supplementary current guidance. Rate applies to the operator-calculated deviation quantity, not all delivered water. Compare monthly facility m³/MWh with network average; exact conversion into billable deviation m³ is not verified. Better and worse quantities are nonnegative and mutually exclusive. Negative price is a credit.",
+            "type": "public",
+            "reference": "better_1",
+            "validPeriod": {
+              "fromIncluding": "2026-10-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": -4,
+              "priceIncVat": -5.0,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          },
+          {
+            "id": "976629d6-f180-556e-9b39-668a8d1411ae",
+            "name": "Flow worse than network average",
+            "description": "October-April under supplementary current guidance. Rate applies to the operator-calculated deviation quantity, not all delivered water. Compare monthly facility m³/MWh with network average; exact conversion into billable deviation m³ is not verified. Better and worse quantities are nonnegative and mutually exclusive. Negative price is a credit.",
+            "type": "public",
+            "reference": "worse_1",
+            "validPeriod": {
+              "fromIncluding": "2026-10-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 6,
+              "priceIncVat": 7.5,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "54cdbbe9-fee3-526a-8eae-b3f85a06c215",
+      "name": "Uppsala business – spetsig",
+      "description": "2026 normal price table. Spetsig applies when annual energy in MWh / maximum hourly-average demand in kW < 1.2 over May-April; standard is the ordinary product. Legal entity metadata is the current supplier as checked in December 2026, not a reconstruction of the supplier before the 2026 reorganisation. Seasonal and detailed billing methodology is supplementary current guidance and needs confirmation for the applicable 2026 contract. Sources: https://www.vattenfall.se/siteassets/2.-foretag/fjarrvarme/priser/prispolicy-och-prognos/prisandringsmodell-uppsala-2025.pdf and https://www.vattenfall.se/foretag/varme-kyla/fjarrvarme/priser/prismodell/ Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "Vattenfall Värme AB",
+      "companyOrgNo": "559551-2772",
+      "product": "heat.consume.vattenfall.uppsala.business.spetsig",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "4290a546-49b4-5399-a8a0-3f2648c07979",
+        "name": "Fixed prices",
+        "description": "No separate flat fixed charge listed; annual subscribed demand is in powerPrice.",
+        "costFunction": "sum(price(c))",
+        "components": []
+      },
+      "energyPrice": {
+        "id": "25f031fe-8ed1-5bc3-8d91-6e40d3a7bd73",
+        "name": "Energy prices",
+        "description": "",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "11314931-73fd-5c47-b227-42a3dbf50ffc",
+            "name": "Heat energy 2026-01-01 to 2026-04-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-04-01"
+            },
+            "price": {
+              "priceExVat": 809,
+              "priceIncVat": 1011.25,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "99c121d1-e497-5be1-aabb-d250903ecf5d",
+            "name": "Heat energy 2026-04-01 to 2026-05-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_1",
+            "validPeriod": {
+              "fromIncluding": "2026-04-01",
+              "toExcluding": "2026-05-01"
+            },
+            "price": {
+              "priceExVat": 545,
+              "priceIncVat": 681.25,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "6d6749c8-2737-54c1-ae80-43c4c3d70959",
+            "name": "Heat energy 2026-05-01 to 2026-10-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_2",
+            "validPeriod": {
+              "fromIncluding": "2026-05-01",
+              "toExcluding": "2026-10-01"
+            },
+            "price": {
+              "priceExVat": 285,
+              "priceIncVat": 356.25,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "c8abdc6e-dbdf-50b7-926a-aa2a9d522d30",
+            "name": "Heat energy 2026-10-01 to 2026-12-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_3",
+            "validPeriod": {
+              "fromIncluding": "2026-10-01",
+              "toExcluding": "2026-12-01"
+            },
+            "price": {
+              "priceExVat": 545,
+              "priceIncVat": 681.25,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "8b5ac7ef-7986-52bc-8150-6c08ef27fd81",
+            "name": "Heat energy 2026-12-01 to 2027-01-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_4",
+            "validPeriod": {
+              "fromIncluding": "2026-12-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 809,
+              "priceIncVat": 1011.25,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "c5b5ad9c-49af-5766-ae0b-2d699a11fa86",
+        "name": "Power prices",
+        "description": "sumDailySubscribedKw(c), newChargeableExcessKw(c) and daysInYear() are sample-specific external inputs/functions, not API methods. newChargeableExcessKw includes only unbilled events under the actual contract. Spetsig classification uses an hourly maximum; excess billing uses daily averages.",
+        "costFunction": "sumDailySubscribedKw(subscription)*price(subscription)/daysInYear()+newChargeableExcessKw(excess)*price(excess)",
+        "components": [
+          {
+            "id": "6dda8531-e96a-53a7-9615-7ff16d7c038c",
+            "name": "Annual subscribed demand",
+            "description": "Annual contracted demand rate. Use actual subscribed capacity effective on each billing day, including increases after an excess event. Annual apportionment by days is a sample convention; the 2026 price table does not confirm invoice apportionment.",
+            "type": "peak",
+            "reference": "subscription",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 1724,
+              "priceIncVat": 2155.0,
+              "currency": "SEK"
+            },
+            "unit": "kW"
+          },
+          {
+            "id": "71ad55b6-630c-5f99-8b8f-9cb79b4a97ac",
+            "name": "One-off excess-demand event",
+            "description": "Bill only new chargeable excess events on the next invoice, not every month. Current guidance uses daily-average measured demand capped at recommended demand, minus current subscription, floored at zero. Subscription increases after the event, capped at recommended demand. No charge when subscription follows the operator recommendation.",
+            "type": "peak",
+            "reference": "excess",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 3449,
+              "priceIncVat": 4311.25,
+              "currency": "SEK"
+            },
+            "unit": "kW"
+          }
+        ]
+      },
+      "efficiencyPrice": {
+        "id": "2b78ebb9-9d25-596c-a4b1-d028571378e4",
+        "name": "Efficiency prices",
+        "description": "operatorFlowDeviationVolume(c) is externally supplied nonnegative chargeable deviation volume for each better/worse component, not volume(c) for all delivered water. The precise conversion from m³/MWh deviation to billed m³ remains unverified; these examples provide rates and input slots, not a reconstructed billing calculation.",
+        "costFunction": "sum(operatorFlowDeviationVolume(c)*price(c))",
+        "components": [
+          {
+            "id": "0d2510d9-6712-5bd3-a5bd-d913faf260fb",
+            "name": "Flow better than network average",
+            "description": "October-April under supplementary current guidance. Rate applies to the operator-calculated deviation quantity, not all delivered water. Compare monthly facility m³/MWh with network average; exact conversion into billable deviation m³ is not verified. Better and worse quantities are nonnegative and mutually exclusive. Negative price is a credit.",
+            "type": "public",
+            "reference": "better_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-05-01"
+            },
+            "price": {
+              "priceExVat": -4,
+              "priceIncVat": -5.0,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          },
+          {
+            "id": "fe441e84-f5c0-5f07-b962-86418647f265",
+            "name": "Flow worse than network average",
+            "description": "October-April under supplementary current guidance. Rate applies to the operator-calculated deviation quantity, not all delivered water. Compare monthly facility m³/MWh with network average; exact conversion into billable deviation m³ is not verified. Better and worse quantities are nonnegative and mutually exclusive. Negative price is a credit.",
+            "type": "public",
+            "reference": "worse_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-05-01"
+            },
+            "price": {
+              "priceExVat": 6,
+              "priceIncVat": 7.5,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          },
+          {
+            "id": "cb4c21bb-c86f-59e1-9318-09ddeea9a764",
+            "name": "Flow better than network average",
+            "description": "October-April under supplementary current guidance. Rate applies to the operator-calculated deviation quantity, not all delivered water. Compare monthly facility m³/MWh with network average; exact conversion into billable deviation m³ is not verified. Better and worse quantities are nonnegative and mutually exclusive. Negative price is a credit.",
+            "type": "public",
+            "reference": "better_1",
+            "validPeriod": {
+              "fromIncluding": "2026-10-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": -4,
+              "priceIncVat": -5.0,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          },
+          {
+            "id": "b0aa7147-c645-541d-b92d-d5ed498b4d61",
+            "name": "Flow worse than network average",
+            "description": "October-April under supplementary current guidance. Rate applies to the operator-calculated deviation quantity, not all delivered water. Compare monthly facility m³/MWh with network average; exact conversion into billable deviation m³ is not verified. Better and worse quantities are nonnegative and mutually exclusive. Negative price is a credit.",
+            "type": "public",
+            "reference": "worse_1",
+            "validPeriod": {
+              "fromIncluding": "2026-10-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 6,
+              "priceIncVat": 7.5,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "bcfc694f-061c-5016-8ea5-2fb880e93f43",
+      "name": "Uppsala villa – normal tariff",
+      "description": "2026 villa prices including VAT, year-round energy rate. No separate demand or flow charge listed. Current supplier metadata as checked in December 2026; historical legal-entity changes are not reconstructed. Source: https://www.vattenfall.se/siteassets/2.-foretag/fjarrvarme/priser/prispolicy-och-prognos/prisandringsmodell-uppsala-2025.pdf Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "Vattenfall Värme AB",
+      "companyOrgNo": "559551-2772",
+      "product": "heat.consume.vattenfall.uppsala.villa.normal",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "f031145b-7e3e-57c8-80dc-ee1fca987f3d",
+        "name": "Fixed prices",
+        "description": "",
+        "costFunction": "sum(price(c))",
+        "components": [
+          {
+            "id": "6e35fbd0-8bf0-54d0-bb97-dc39c80ec307",
+            "name": "Annual fixed fee",
+            "description": "Annual rate; allocate to monthly invoices according to the operator billing rules.",
+            "type": "public",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 3659.2,
+              "priceIncVat": 4574,
+              "currency": "SEK"
+            },
+            "pricedPeriod": "P1Y"
+          }
+        ]
+      },
+      "energyPrice": {
+        "id": "03844cbc-f8d3-59a0-8e13-6da544e92303",
+        "name": "Energy prices",
+        "description": "",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "4b5c0f2e-30ff-5814-896c-9a68c5d169cd",
+            "name": "Heat energy 2026-01-01 to 2027-01-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 880.8,
+              "priceIncVat": 1101,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "07516a27-7fdd-53a5-9dee-2d452411b9cf",
+        "name": "Power prices",
+        "description": "No separate charge listed for this product.",
+        "costFunction": "sum(peak(c)*price(c))",
+        "components": []
+      },
+      "efficiencyPrice": {
+        "id": "eb87e47e-d276-57f7-803a-d4423d94632b",
+        "name": "Efficiency prices",
+        "description": "No separate charge listed for this product.",
+        "costFunction": "sum(volume(c)*price(c))",
+        "components": []
+      }
+    }
+  ],
+  "calendarPatterns": []
+}

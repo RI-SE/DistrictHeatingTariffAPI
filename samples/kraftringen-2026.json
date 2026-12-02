@@ -1,0 +1,345 @@
+{
+  "tariffs": [
+    {
+      "id": "fbfcac2a-b0a2-5856-bd94-182eaea56a41",
+      "name": "Lund business – conventional network",
+      "description": "All four published business groups in one tariff. The source lists upper bounds D ≤ 100, D ≤ 650, D ≤ 1000, and D > 1000 kW without lower-bound/rounding rules. operatorDemandGroupIndex(main) must supply the applicable published group number 2, 3, 4 or 5. Group 2 maps to the first tier; no other input is valid. This avoids inventing kW boundaries. Source: https://www.kraftringen.se/foretag/varme-och-kylalosningar/fjarrvarme/fjarrvarmepriser/ TieredPrice follows feature/tiered-prices at d77f03ae832ad7f5f4709f57ffa9639c73f754c0. Sample UUIDs, product and publication timestamp are not operator-issued; sources and limitations are in samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "Kraftringen Energi AB (publ)",
+      "companyOrgNo": "556100-9852",
+      "product": "heat.consume.kraftringen.lund.business.conventional",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "90d7526b-7ac2-5249-b434-ec95d4976735",
+        "name": "Fixed prices",
+        "description": "No separate flat annual charge listed; the demand charge is in powerPrice.",
+        "costFunction": "sum(price(c))",
+        "components": []
+      },
+      "energyPrice": {
+        "id": "3bf848a4-24bd-507c-8fde-609913a3294b",
+        "name": "Energy prices",
+        "description": "",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "b23f8f0a-5fd2-5752-8d18-0811a1a4cb92",
+            "name": "Heat energy 2026-01-01 to 2026-04-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-04-01"
+            },
+            "price": {
+              "priceExVat": 782,
+              "priceIncVat": 977.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "762a068d-382c-5e41-a665-2297ee521116",
+            "name": "Heat energy 2026-04-01 to 2026-06-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_1",
+            "validPeriod": {
+              "fromIncluding": "2026-04-01",
+              "toExcluding": "2026-06-01"
+            },
+            "price": {
+              "priceExVat": 580,
+              "priceIncVat": 725.0,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "407e998f-201e-5098-9e5a-e7a5c01dae62",
+            "name": "Heat energy 2026-06-01 to 2026-09-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_2",
+            "validPeriod": {
+              "fromIncluding": "2026-06-01",
+              "toExcluding": "2026-09-01"
+            },
+            "price": {
+              "priceExVat": 376,
+              "priceIncVat": 470.0,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "a2ebe744-f24d-5ac6-8f73-6949b350c321",
+            "name": "Heat energy 2026-09-01 to 2026-11-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_3",
+            "validPeriod": {
+              "fromIncluding": "2026-09-01",
+              "toExcluding": "2026-11-01"
+            },
+            "price": {
+              "priceExVat": 580,
+              "priceIncVat": 725.0,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "efdc4ca9-8160-5166-a57d-e66e008f6dd4",
+            "name": "Heat energy 2026-11-01 to 2027-01-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_4",
+            "validPeriod": {
+              "fromIncluding": "2026-11-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 782,
+              "priceIncVat": 977.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "7ce41a15-fcc0-5c2d-982f-db19e819b30e",
+        "name": "Power prices",
+        "description": "AnnualBillingDemandKw supplies actual D in kW; operatorDemandGroupIndex selects the corresponding price group. Both are external sample-specific operator inputs. No demand is multiplied by the group number.",
+        "costFunction": "annualBillingDemandKw(main)*price(main)*billingDays()/daysInYear()",
+        "components": [
+          {
+            "id": "50a8ab0a-68e8-5456-8f3c-be069152f3ac",
+            "name": "Annual demand charge",
+            "description": "Annual whole-demand rate in SEK/kW selected by published operator group 2/3/4/5. tierUnit group differs from priced unit kW. D remains normalized January-February kWh / 1416 hours. The first threshold is 0 to satisfy TieredPrice; the valid group-input domain is only {2,3,4,5}.",
+            "type": "peak",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "currency": "SEK",
+              "tierUnit": "group",
+              "tierBasis": "operatorDemandGroupIndex(main)",
+              "tierMode": "volume",
+              "tiers": [
+                {
+                  "fromIncluding": 0,
+                  "priceExVat": 1280,
+                  "priceIncVat": 1600.0
+                },
+                {
+                  "fromIncluding": 3,
+                  "priceExVat": 1232,
+                  "priceIncVat": 1540.0
+                },
+                {
+                  "fromIncluding": 4,
+                  "priceExVat": 1181,
+                  "priceIncVat": 1476.25
+                },
+                {
+                  "fromIncluding": 5,
+                  "priceExVat": 1132,
+                  "priceIncVat": 1415.0
+                }
+              ]
+            },
+            "unit": "kW"
+          }
+        ]
+      },
+      "efficiencyPrice": {
+        "id": "39e3c6bd-b8fc-5eb6-b91d-befb59a6c0b1",
+        "name": "Efficiency prices",
+        "description": "Published base price 10.40 SEK/m³; multiply by max(0.2, 0.2 + (Tf - 60)*0.02). Tf is consumption-weighted monthly supply temperature in Celsius, not return temperature. monthlySupplyTemperature(c) is an external sample-specific input, not an API method. The later 2027-2029 price-model document supplies methodological context; 2026 applicability of that detailed definition still needs operator confirmation.",
+        "costFunction": "sum(volume(c)*price(c)*max(0.2,0.2+(monthlySupplyTemperature(c)-60)*0.02))",
+        "components": [
+          {
+            "id": "1c88d307-ff22-5c9b-b107-92f585879e15",
+            "name": "Heating-medium flow fee",
+            "description": "Published base price 10.40 SEK/m³; multiply by max(0.2, 0.2 + (Tf - 60)*0.02). Tf is consumption-weighted monthly supply temperature in Celsius, not return temperature. monthlySupplyTemperature(c) is an external sample-specific input, not an API method. The later 2027-2029 price-model document supplies methodological context; 2026 applicability of that detailed definition still needs operator confirmation.",
+            "type": "public",
+            "reference": "flow_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 10.4,
+              "priceIncVat": 13.0,
+              "currency": "SEK"
+            },
+            "measurementMethod": "volume",
+            "unit": "m³",
+            "recurringPeriods": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "8319d313-ac00-5cb1-870a-a066e667af01",
+      "name": "Lund villa – standard",
+      "description": "2026 villa product, conventional network. No separate demand or efficiency fee listed. The announced villa return-temperature component starts in 2027 and is excluded. Source: https://www.kraftringen.se/privat/fjarrvarme/fjarrvarmepriser/ Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "Kraftringen Energi AB (publ)",
+      "companyOrgNo": "556100-9852",
+      "product": "heat.consume.kraftringen.lund.villa.standard",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "f83575df-d30c-52f9-a4d2-f0e94ede69b1",
+        "name": "Fixed prices",
+        "description": "",
+        "costFunction": "sum(price(c))",
+        "components": [
+          {
+            "id": "c899f9d3-0f0d-5f80-a4b2-10c0edf31745",
+            "name": "Annual fixed fee",
+            "description": "Annual rate; allocate to monthly invoices according to the operator billing rules.",
+            "type": "public",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 4480.0,
+              "priceIncVat": 5600,
+              "currency": "SEK"
+            },
+            "pricedPeriod": "P1Y"
+          }
+        ]
+      },
+      "energyPrice": {
+        "id": "54133cce-9f1e-5447-a737-e77b2147a32f",
+        "name": "Energy prices",
+        "description": "",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "accb7736-ad22-5ba9-ba37-f8848497d1e5",
+            "name": "Heat energy 2026-01-01 to 2027-01-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 831.2,
+              "priceIncVat": 1039,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "5897b901-65f6-57d9-bd69-e99afff6c9b9",
+        "name": "Power prices",
+        "description": "No separate charge listed for this product.",
+        "costFunction": "sum(peak(c)*price(c))",
+        "components": []
+      },
+      "efficiencyPrice": {
+        "id": "310939bd-4349-5da8-bbce-067b4276b1ae",
+        "name": "Efficiency prices",
+        "description": "No separate charge listed for this product.",
+        "costFunction": "sum(volume(c)*price(c))",
+        "components": []
+      }
+    },
+    {
+      "id": "fb8a38cf-c2eb-50fc-a10b-e3cadf93bc5d",
+      "name": "Lund villa – rorligt",
+      "description": "2026 villa product, conventional network. No separate demand or efficiency fee listed. The announced villa return-temperature component starts in 2027 and is excluded. Source: https://www.kraftringen.se/privat/fjarrvarme/fjarrvarmepriser/ Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "Kraftringen Energi AB (publ)",
+      "companyOrgNo": "556100-9852",
+      "product": "heat.consume.kraftringen.lund.villa.rorligt",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "e74c8f32-e4e5-5ece-81df-c19715d3f80e",
+        "name": "Fixed prices",
+        "description": "Variable-only contract: no fixed fee listed.",
+        "costFunction": "sum(price(c))",
+        "components": []
+      },
+      "energyPrice": {
+        "id": "8785542b-c7d0-541e-a43b-25687ae8f3c7",
+        "name": "Energy prices",
+        "description": "",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "e1b6e4d1-8cc3-5dec-a74f-28d4e46f32ff",
+            "name": "Heat energy 2026-01-01 to 2027-01-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 1152.0,
+              "priceIncVat": 1440,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "c38f06c9-01bd-517e-be16-ed3bcc96028a",
+        "name": "Power prices",
+        "description": "No separate charge listed for this product.",
+        "costFunction": "sum(peak(c)*price(c))",
+        "components": []
+      },
+      "efficiencyPrice": {
+        "id": "07f47a62-33b4-5c6c-8699-3ed81053702f",
+        "name": "Efficiency prices",
+        "description": "No separate charge listed for this product.",
+        "costFunction": "sum(volume(c)*price(c))",
+        "components": []
+      }
+    }
+  ],
+  "calendarPatterns": []
+}

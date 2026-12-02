@@ -1,0 +1,390 @@
+{
+  "tariffs": [
+    {
+      "id": "51201dc5-add7-5eb1-83d8-9e6caa97b3b7",
+      "name": "Stockholm business – normal tariff",
+      "description": "All five capacity brackets in one tariff. Billing capacity is operator recommended daily-average capacity at -10 °C, minimum 10 kW. operatorBillingCapacityKw(main) is the operator-normalized bracket-selection quantity; fractional-boundary rounding is not inferred. Source: https://www.stockholmexergi.se/wp-content/uploads/2026/04/Normalprislista_fjarrvarme_2026-1.pdf TieredPrice follows feature/tiered-prices at d77f03ae832ad7f5f4709f57ffa9639c73f754c0. Sample UUIDs, product and publication timestamp are not operator-issued; sources and limitations are in samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "Stockholm Exergi AB",
+      "companyOrgNo": "556016-9095",
+      "product": "heat.consume.stockholm-exergi.stockholm.business.normal",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "3b26ed6a-8d17-584f-bfcc-56e1bc6d4278",
+        "name": "Fixed prices",
+        "description": "",
+        "costFunction": "sum(price(c))",
+        "components": [
+          {
+            "id": "dbb7fb90-0884-5501-b84b-f245bf84519f",
+            "name": "Annual fixed fee",
+            "description": "All published capacity brackets. First tier starts at 0 as required by TieredPrice, but the product requires at least 10 kW. The whole capacity selects one tier; no progressive charging. Fixed and demand components share the same operator-normalized capacity basis.",
+            "type": "public",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "currency": "SEK",
+              "tierUnit": "kW",
+              "tierBasis": "operatorBillingCapacityKw(main)",
+              "tierMode": "stepped",
+              "tiers": [
+                {
+                  "fromIncluding": 0,
+                  "priceExVat": 0,
+                  "priceIncVat": 0.0
+                },
+                {
+                  "fromIncluding": 100,
+                  "priceExVat": 3435,
+                  "priceIncVat": 4293.75
+                },
+                {
+                  "fromIncluding": 500,
+                  "priceExVat": 100525,
+                  "priceIncVat": 125656.25
+                },
+                {
+                  "fromIncluding": 1000,
+                  "priceExVat": 238010,
+                  "priceIncVat": 297512.5
+                },
+                {
+                  "fromIncluding": 2500,
+                  "priceExVat": 502305,
+                  "priceIncVat": 627881.25
+                }
+              ]
+            },
+            "pricedPeriod": "P1Y"
+          }
+        ]
+      },
+      "energyPrice": {
+        "id": "bd2e133b-2feb-5295-8dd3-5e093495dce7",
+        "name": "Energy prices",
+        "description": "ordinaryEnergy(c) and qualifyingColdExcessEnergy(c) are sample-specific external quantities, not API methods. They partition delivered energy without overlap. Weather-dependent activation cannot be expressed by recurringPeriods alone.",
+        "costFunction": "sum(ordinaryEnergy(c)*price(c),c!=cold_excess)+qualifyingColdExcessEnergy(cold_excess)*price(cold_excess)",
+        "components": [
+          {
+            "id": "f36c3510-6b86-548b-9a74-f0941ee0ff17",
+            "name": "Heat energy 2026-01-01 to 2026-04-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%. Apply only to ordinary energy after excluding the qualifying excess-energy quantity.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-04-01"
+            },
+            "price": {
+              "priceExVat": 894,
+              "priceIncVat": 1117.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "51792f2c-db3c-5b85-ba23-8b017b9e14be",
+            "name": "Heat energy 2026-04-01 to 2026-11-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%. Apply only to ordinary energy after excluding the qualifying excess-energy quantity.",
+            "type": "fixed",
+            "reference": "energy_1",
+            "validPeriod": {
+              "fromIncluding": "2026-04-01",
+              "toExcluding": "2026-11-01"
+            },
+            "price": {
+              "priceExVat": 334,
+              "priceIncVat": 417.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "c50c9f8f-fd16-5aa2-87a5-d0fdcec2529a",
+            "name": "Heat energy 2026-11-01 to 2027-01-01",
+            "description": "Published 2026 rate. VAT counterpart calculated at 25%. Apply only to ordinary energy after excluding the qualifying excess-energy quantity.",
+            "type": "fixed",
+            "reference": "energy_2",
+            "validPeriod": {
+              "fromIncluding": "2026-11-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 894,
+              "priceIncVat": 1117.5,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          },
+          {
+            "id": "4fa097a4-18eb-56c0-9746-2064e8540ae9",
+            "name": "Qualifying cold-weather excess energy",
+            "description": "Only energy above the facility Effektgräns -3 °C when daily-average outdoor temperature is below -3 °C. This replaces the seasonal rate for that quantity; do not add both rates to the same MWh.",
+            "type": "fixed",
+            "reference": "cold_excess",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 1243,
+              "priceIncVat": 1553.75,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "3ac6cee6-a617-5c6d-a6ed-2da43c1c80f6",
+        "name": "Power prices",
+        "description": "Annual whole-capacity charge; operatorBillingCapacityKw(main) is a sample-specific external operator input, not an API method. Allocate the annual amount by billing days/year days.",
+        "costFunction": "operatorBillingCapacityKw(main)*price(main)*billingDays()/daysInYear()",
+        "components": [
+          {
+            "id": "2859fa23-d8cb-5e72-a998-f3c5ba5d4596",
+            "name": "Annual demand charge",
+            "description": "All published capacity brackets. First tier starts at 0 as required by TieredPrice, but the product requires at least 10 kW. The whole capacity selects one tier; no progressive charging. Fixed and demand components share the same operator-normalized capacity basis.",
+            "type": "peak",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "currency": "SEK",
+              "tierUnit": "kW",
+              "tierBasis": "operatorBillingCapacityKw(main)",
+              "tierMode": "volume",
+              "tiers": [
+                {
+                  "fromIncluding": 0,
+                  "priceExVat": 1183,
+                  "priceIncVat": 1478.75
+                },
+                {
+                  "fromIncluding": 100,
+                  "priceExVat": 1146,
+                  "priceIncVat": 1432.5
+                },
+                {
+                  "fromIncluding": 500,
+                  "priceExVat": 953,
+                  "priceIncVat": 1191.25
+                },
+                {
+                  "fromIncluding": 1000,
+                  "priceExVat": 814,
+                  "priceIncVat": 1017.5
+                },
+                {
+                  "fromIncluding": 2500,
+                  "priceExVat": 707,
+                  "priceIncVat": 883.75
+                }
+              ]
+            },
+            "unit": "kW"
+          }
+        ]
+      },
+      "efficiencyPrice": {
+        "id": "e68ef07f-490e-5601-8094-8a8047199103",
+        "name": "Efficiency prices",
+        "description": "Signed deviation: facility return temperature minus 37.5 °C. Negative cost is a credit.",
+        "costFunction": "sum(energy(c)*temperatureDeviation(c)*price(c))",
+        "components": [
+          {
+            "id": "4b19491a-d1ca-593c-b9b2-cf94492b89e7",
+            "name": "Signed return-temperature adjustment",
+            "description": "November-March only. Monthly energy-weighted return temperature compared with 37.5 °C: credit below, charge above.",
+            "type": "public",
+            "reference": "return_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2026-04-01"
+            },
+            "price": {
+              "priceExVat": 2,
+              "priceIncVat": 2.5,
+              "currency": "SEK"
+            },
+            "measurementMethod": "returnTemperature",
+            "unit": "MWh·°C",
+            "returnTemperatureSettings": {
+              "referenceSource": "fixed",
+              "fixedReferenceTemperature": 37.5,
+              "measurementPeriod": "P1M"
+            },
+            "recurringPeriods": []
+          },
+          {
+            "id": "3cfbfce4-2c68-5f65-ade3-524088aaf20e",
+            "name": "Signed return-temperature adjustment",
+            "description": "November-March only. Monthly energy-weighted return temperature compared with 37.5 °C: credit below, charge above.",
+            "type": "public",
+            "reference": "return_1",
+            "validPeriod": {
+              "fromIncluding": "2026-11-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 2,
+              "priceIncVat": 2.5,
+              "currency": "SEK"
+            },
+            "measurementMethod": "returnTemperature",
+            "unit": "MWh·°C",
+            "returnTemperatureSettings": {
+              "referenceSource": "fixed",
+              "fixedReferenceTemperature": 37.5,
+              "measurementPeriod": "P1M"
+            },
+            "recurringPeriods": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "d0166336-58a4-5c7b-b517-332c46d070eb",
+      "name": "Stockholm villa / smaller property – normal tariff",
+      "description": "All four bands selected from preceding calendar-year consumption, not current-period energy. previousCalendarYearConsumptionKwh(main) is the operator-normalized previous-year band-selection input; no implicit accumulation of the current year. Source: https://www.stockholmexergi.se/wp-content/uploads/2025/09/Prislista_Villa_och_mindre_fastighet_2026.pdf TieredPrice follows feature/tiered-prices at d77f03ae832ad7f5f4709f57ffa9639c73f754c0. Sample UUIDs, product and publication timestamp are not operator-issued; sources and limitations are in samples/README.md.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "Stockholm Exergi AB",
+      "companyOrgNo": "556016-9095",
+      "product": "heat.consume.stockholm-exergi.stockholm.villa.normal",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "fixedPrice": {
+        "id": "af35bc62-f5a7-594f-966b-0c75984eb88b",
+        "name": "Fixed prices",
+        "description": "",
+        "costFunction": "sum(price(c))",
+        "components": [
+          {
+            "id": "73730333-65cc-5eea-b826-d5481cee9152",
+            "name": "Annual fixed fee",
+            "description": "Shared prior-calendar-year consumption basis in kWh selects the band. Energy rate is SEK/MWh applied to all current-period MWh; threshold unit and priced unit differ. No tierPeriod is set because the basis is already the externally supplied previous-year total.",
+            "type": "public",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "currency": "SEK",
+              "tierUnit": "kWh",
+              "tierBasis": "previousCalendarYearConsumptionKwh(main)",
+              "tierMode": "stepped",
+              "tiers": [
+                {
+                  "fromIncluding": 0,
+                  "priceExVat": 2377.6,
+                  "priceIncVat": 2972
+                },
+                {
+                  "fromIncluding": 5000,
+                  "priceExVat": 2425.6,
+                  "priceIncVat": 3032
+                },
+                {
+                  "fromIncluding": 10000,
+                  "priceExVat": 2620.0,
+                  "priceIncVat": 3275
+                },
+                {
+                  "fromIncluding": 15000,
+                  "priceExVat": 6426.4,
+                  "priceIncVat": 8033
+                }
+              ]
+            },
+            "pricedPeriod": "P1Y"
+          }
+        ]
+      },
+      "energyPrice": {
+        "id": "21f44735-dc60-5b37-813f-82eb9dea3dfc",
+        "name": "Energy prices",
+        "description": "Whole current-period energy uses the rate selected by prior-year consumption, not progressively graduated rates.",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "769c6b92-b60c-5a7b-b8bd-fd216da7f531",
+            "name": "Heat energy 2026-01-01 to 2027-01-01",
+            "description": "Shared prior-calendar-year consumption basis in kWh selects the band. Energy rate is SEK/MWh applied to all current-period MWh; threshold unit and priced unit differ. No tierPeriod is set because the basis is already the externally supplied previous-year total.",
+            "type": "fixed",
+            "reference": "energy_0",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "currency": "SEK",
+              "tierUnit": "kWh",
+              "tierBasis": "previousCalendarYearConsumptionKwh(main)",
+              "tierMode": "volume",
+              "tiers": [
+                {
+                  "fromIncluding": 0,
+                  "priceExVat": 1003.2,
+                  "priceIncVat": 1254
+                },
+                {
+                  "fromIncluding": 5000,
+                  "priceExVat": 988.8,
+                  "priceIncVat": 1236
+                },
+                {
+                  "fromIncluding": 10000,
+                  "priceExVat": 969.6,
+                  "priceIncVat": 1212
+                },
+                {
+                  "fromIncluding": 15000,
+                  "priceExVat": 716.0,
+                  "priceIncVat": 895
+                }
+              ]
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "9305bd4f-e6d3-54cb-a0d6-9d10d3180197",
+        "name": "Power prices",
+        "description": "No separate charge listed for this product.",
+        "costFunction": "sum(peak(c)*price(c))",
+        "components": []
+      },
+      "efficiencyPrice": {
+        "id": "4e86693b-b781-5bef-8def-99b5a81ada67",
+        "name": "Efficiency prices",
+        "description": "No separate charge listed for this product.",
+        "costFunction": "sum(volume(c)*price(c))",
+        "components": []
+      }
+    }
+  ],
+  "calendarPatterns": []
+}
