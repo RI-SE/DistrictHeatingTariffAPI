@@ -114,17 +114,17 @@ An annual fixed fee that depends on the heat power peak. The price of the tier i
     "tierMode": "stepped",
     "tiers": [
       { "fromIncluding": 0,    "priceExVat": 10870,  "priceIncVat": 13587.50 },
-      { "fromIncluding": 100,  "priceExVat": 15270,  "priceIncVat": 19087.50 },
-      { "fromIncluding": 250,  "priceExVat": 27020,  "priceIncVat": 33775.00 },
-      { "fromIncluding": 500,  "priceExVat": 51520,  "priceIncVat": 64400.00 },
-      { "fromIncluding": 1000, "priceExVat": 101520, "priceIncVat": 126900.00 },
-      { "fromIncluding": 2500, "priceExVat": 229020, "priceIncVat": 286275.00 }
+      { "fromIncluding": 100,  "priceExVat": 16070,  "priceIncVat": 20087.50 },
+      { "fromIncluding": 250,  "priceExVat": 29320,  "priceIncVat": 36650.00 },
+      { "fromIncluding": 500,  "priceExVat": 58820,  "priceIncVat": 73525.00 },
+      { "fromIncluding": 1000, "priceExVat": 117820, "priceIncVat": 147275.00 },
+      { "fromIncluding": 2500, "priceExVat": 270320, "priceIncVat": 337900.00 }
     ]
   }
 }
 ```
 
-With the cost function `sum(price(c))`, a facility with a peak of 180 kW falls in the tier that starts at 100 kW and pays 15 270 SEK per year excluding VAT. So does a facility with a peak of 240 kW.
+With the cost function `sum(price(c))`, a facility with a peak of 180 kW falls in the tier that starts at 100 kW and pays 16 070 SEK per year excluding VAT. So does a facility with a peak of 240 kW.
 
 #### Example: volume tiered power price
 A power price where the whole peak is priced at the rate of the tier it falls in. `tierBasis` is omitted, so the tier is selected by the peak of the component itself.
@@ -141,12 +141,12 @@ A power price where the whole peak is priced at the rate of the tier it falls in
     "tierUnit": "kW",
     "tierMode": "volume",
     "tiers": [
-      { "fromIncluding": 0,    "priceExVat": 1185, "priceIncVat": 1481.25 },
-      { "fromIncluding": 100,  "priceExVat": 1141, "priceIncVat": 1426.25 },
-      { "fromIncluding": 250,  "priceExVat": 1094, "priceIncVat": 1367.50 },
-      { "fromIncluding": 500,  "priceExVat": 1045, "priceIncVat": 1306.25 },
-      { "fromIncluding": 1000, "priceExVat": 995,  "priceIncVat": 1243.75 },
-      { "fromIncluding": 2500, "priceExVat": 944,  "priceIncVat": 1180.00 }
+      { "fromIncluding": 0,    "priceExVat": 1408, "priceIncVat": 1760.00 },
+      { "fromIncluding": 100,  "priceExVat": 1356, "priceIncVat": 1695.00 },
+      { "fromIncluding": 250,  "priceExVat": 1303, "priceIncVat": 1628.75 },
+      { "fromIncluding": 500,  "priceExVat": 1244, "priceIncVat": 1555.00 },
+      { "fromIncluding": 1000, "priceExVat": 1185, "priceIncVat": 1481.25 },
+      { "fromIncluding": 2500, "priceExVat": 1124, "priceIncVat": 1405.00 }
     ]
   },
   "peakIdentificationSettings": {
@@ -158,11 +158,11 @@ A power price where the whole peak is priced at the rate of the tier it falls in
 }
 ```
 
-With the cost function `sum(peak(c)*price(c))`, a peak of 180 kW costs 180 × 1 141 = 205 380 SEK per year excluding VAT.
+With the cost function `sum(peak(c)*price(c))`, a peak of 180 kW costs 180 × 1 356 = 244 080 SEK per year excluding VAT.
 
 This example and the stepped fixed price above are the two columns of the same price list, and they are designed to be used together.
-On its own the power cost drops at a threshold (99.9 kW costs about 118 380 SEK, 100 kW costs 114 100 SEK), but the fixed fee steps up by the same amount, so the sum of the two is continuous: 129 370 SEK at 100 kW from either side.
-The complete tariff is available in [samples/tiered-tariffs-response.json](samples/tiered-tariffs-response.json).
+On its own the power cost drops at a threshold (99.9 kW costs about 140 660 SEK, 100 kW costs 135 600 SEK), but the fixed fee steps up by the same amount, so the sum of the two is continuous: 151 670 SEK at 100 kW from either side.
+A minimal tariff with these two components and a constant energy price is available in [samples/tiered-tariffs-response.json](samples/tiered-tariffs-response.json).
 
 #### Example: graduated tiered energy price
 An energy price where each part of the yearly volume is priced at the rate of its own tier. The numbers are invented for illustration.
