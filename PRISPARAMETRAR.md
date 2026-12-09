@@ -69,6 +69,21 @@ Båda kolumnerna är stafflade priser: priset beror på vilket effektintervall k
 
 Villakunder hos Göteborg Energi har ingen effektavgift alls - för dem är `powerPrice` en tom lista av komponenter.
 
+### Effektavgift som bygger på effektsignatur
+
+Alla fjärrvärmeföretag tar inte ut effektavgiften på en uppmätt toppeffekt. Ett vanligt alternativ är att avgiften bygger på fastighetens **effektsignatur**: ett effektvärde i kW som fjärrvärmeföretaget fastställer för varje kund. Årsavgiften blir då effektsignaturen gånger ett pris per kW. Det liknar elnätstariffernas abonnerade effekt, där årsavgiften är den abonnerade effekten gånger ett pris per kW.
+
+Effektsignaturen är ingen prisuppgift i sig, men årsavgiften beror på den. Specifikationen beskriver därför inte hur värdet har tagits fram, utan anger bara att tariffen beror på ett kundspecifikt värde som måste hämtas från kunden eller kundens avtal. Det görs i två steg:
+
+- Tariffen räknar upp sina kundspecifika värden i `customerParameters`, med namn och enhet (t.ex. "Effektsignatur", kW).
+- Effektavgiftens priskomponent får typen `parameter` och pekar ut vilket kundspecifikt värde den avser. Priset anges per kW, och `pricedPeriod` anger vilken period priset gäller för, t.ex. ett år.
+
+**Räkneexempel (påhittade priser):** med priset 800 kr/kW och år och effektsignaturen 60 kW blir årsavgiften 60 × 800 = 48 000 kr exklusive moms. Faktureras tariffen per månad tas en tolftedel ut varje månad, alltså 4 000 kr.
+
+Avgiften är densamma varje månad och kan inte påverkas av hur fastigheten styrs under månaden. För den som optimerar sin värmeanvändning är den alltså en fast kostnad, även om den räknas fram ur ett pris per kW.
+
+En fast avgift kan också vara stafflad efter effektsignaturen, se avsnittet [Stafflade priser](#stafflade-priser). Ett fullständigt exempel finns i `samples/power-signature-tariffs-response.json`.
+
 ## 4. Effektivitetspris (`efficiencyPrice`)
 
 Det här är den pristyp som skiljer fjärrvärme från elnät, och den finns i två varianter som mäter samma sak på olika sätt.
@@ -107,7 +122,7 @@ Ett stafflat pris anges med fyra uppgifter:
 | Uppgift | Fält | Innebörd |
 |---|---|---|
 | Enhet | `tierUnit` | Enheten för nivåernas gränser, t.ex. kW eller MWh. |
-| Underlag | `tierBasis` | Vilken mängd som avgör nivån, t.ex. toppeffekten i effektavgiften. Kan utelämnas när det är komponentens egen mängd som avses. |
+| Underlag | `tierBasis` | Vilken mängd som avgör nivån, t.ex. toppeffekten i effektavgiften eller kundens effektsignatur. Kan utelämnas när det är komponentens egen mängd som avses. |
 | Beräkningssätt | `tierMode` | Hur nivåns pris används, se nedan. |
 | Nivåer | `tiers` | En rad per nivå, med nivåns nedre gräns (`fromIncluding`) och dess pris. |
 

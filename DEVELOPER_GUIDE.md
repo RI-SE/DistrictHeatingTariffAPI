@@ -7,6 +7,8 @@ The main object that describes a single tariff with all its components: `fixedPr
 
 `powerPrice` and `efficiencyPrice` are required on every tariff, but a tariff that has no effect/power charge or no efficiency charge should still include the object with an empty `components` array rather than omitting it.
 
+The optional `customerParameters` property lists customer specific quantities that the tariff depends on, such as the power signature (effektsignatur), see [CustomerParameter](#customerparameter-effektsignatur).
+
 ### DateInterval (validPeriod)
 Describes a typically longer time period (summer/winter) between two dates. Used for the property `validPeriod` in the `Tariff` object and price components.
 The valid period of the `Tariff` object is most often a full year and the price components can differ and be valid only during a part of the year. District heating energy prices in particular are often differentiated by calendar month rather than just two seasons — represent this with one `EnergyPriceComponent` per month (or per group of months sharing a rate), each with its own `validPeriod`.
@@ -29,7 +31,7 @@ the price components in the `components` array are combined as described in the 
 |`energy(c)`|The heat energy consumption/production in `unit` (e.g. MWh) for a component.|
 |`volume(c)`|The volume of heating medium (e.g. m³) delivered for a component. Used for `EfficiencyPrice` components where `measurementMethod` is `volume`.|
 |`temperatureDeviation(c)`|The difference, in °C, between the facility's measured return temperature and the reference temperature defined by the component's `returnTemperatureSettings`, for the component's `measurementPeriod`. Positive when the facility's return temperature is *above* the reference (a less efficient installation, resulting in a surcharge); negative when *below* (a more efficient installation, resulting in a credit). Used for `EfficiencyPrice` components where `measurementMethod` is `returnTemperature`.|
-|`peak(c)`|The heat power peak value for a power price component as calculated by `peakIdentificationSettings`, `activePeriods` in `recurringPeriods` and `validPeriod`. For example, the `peak(c)` value may be the average heat power of the three highest daily mean effects over the trailing 12 months.|
+|`peak(c)`|The heat power quantity of a power price component. For a component with `type` `peak` it is the heat power peak as calculated by `peakIdentificationSettings`, `activePeriods` in `recurringPeriods` and `validPeriod`. For example, the `peak(c)` value may be the average heat power of the three highest daily mean effects over the trailing 12 months. For a component with `type` `parameter` it is the value of the customer parameter named by the component, see [CustomerParameter](#customerparameter-effektsignatur).|
 |`energy(p)`|The average heat energy consumption/production for a period (`p`), where the period is a distinct time interval with start and end. For example one hour or 15 minutes.|
 |`power(p)`|The average heat power value for a period (`p`), where the period is a distinct time interval with start and end. For example one hour or 15 minutes.|
 |`price(p)`|The price for a period (`p`), where the period is a distinct time interval with start and end. For example one hour or 15 minutes.|
@@ -42,6 +44,56 @@ the price components in the `components` array are combined as described in the 
 |`sum(peak(c)*price(c))`|The sum of the calculated cost for each component where the cost is the heat power peak multiplied with the price for each component. Used for the `PowerPrice` object.|
 |`sum(volume(c)*price(c))`|The sum of the calculated cost for each component where the cost is the delivered volume of heating medium multiplied with the price for each component. Used for `EfficiencyPrice` components with `measurementMethod` `volume`.|
 |`sum(energy(c)*temperatureDeviation(c)*price(c))`|The sum of the calculated cost for each component where the cost is the delivered heat energy multiplied by the temperature deviation and the price for each component. Can be negative overall (a net rebate) when facilities run cooler than the reference. Used for `EfficiencyPrice` components with `measurementMethod` `returnTemperature`.|
+
+### CustomerParameter (effektsignatur)
+Some district heating tariffs price a quantity that is neither measured during the billing period nor published by the operator, but set per customer.
+The most common one is the power signature (effektsignatur): a power value in kW that the district heating company determines for each facility, and that the annual power fee is based on (power signature × price per kW).
+
+The tariff does not describe how such a value has been determined. It only states that the tariff depends on it, so that a consumer of the API knows that the value has to be obtained from the customer or the customer's contract.
+This is done with the optional `customerParameters` property of the `Tariff` object:
+
+|Property|Description|
+|-|-|
+|`reference`|The name used to refer to the parameter from price components and pseudo code functions.|
+|`name`|A short human readable name, for example `Effektsignatur`.|
+|`description`|Optional. A longer text, for example where the customer finds the value.|
+|`unit`|The unit of the value, for example `kW`.|
+
+A `PowerPriceComponent` that is priced on a customer parameter has `type` `parameter` and names the parameter in its `parameter` property.
+It has no `peakIdentificationSettings`, since nothing is measured.
+The cost function is the same as for a measured peak, `sum(peak(c)*price(c))`, where `peak(c)` is the value of the customer parameter.
+
+`pricedPeriod` states the period that the price per kW applies to. When it is longer than the `billingPeriod` of the tariff, the cost is divided evenly over the billing periods.
+A price per kW and year in a tariff with monthly billing is charged with one twelfth each month. The cost is the same every month and cannot be influenced by how the facility is operated during the month.
+When `pricedPeriod` is omitted, the price applies to one billing period.
+
+#### Example: power fee on the power signature
+The component examples in this section leave out `id` and `description` for brevity.
+
+```json
+"billingPeriod": "P1M",
+"customerParameters": [
+  { "reference": "powerSignature", "name": "Effektsignatur", "unit": "kW" }
+]
+```
+
+```json
+{
+  "name": "Power fee",
+  "type": "parameter",
+  "parameter": "powerSignature",
+  "reference": "main",
+  "validPeriod": { "fromIncluding": "2026-01-01", "toExcluding": "2027-01-01" },
+  "price": { "priceExVat": 800, "priceIncVat": 1000.00, "currency": "SEK" },
+  "unit": "kW",
+  "pricedPeriod": "P1Y"
+}
+```
+
+A facility with a power signature of 60 kW pays 60 × 800 = 48 000 SEK excluding VAT per year, which is 4 000 SEK each month.
+
+A customer parameter can also select the tier of a tiered price, with `tierBasis` `parameter(powerSignature)`, see [TieredPrice](#tieredprice-stafflade-priser).
+The whole tariff is in [samples/power-signature-tariffs-response.json](samples/power-signature-tariffs-response.json).
 
 ### TieredPrice (stafflade priser)
 The `price` of a `FixedPriceComponent`, `PowerPriceComponent` or `EnergyPriceComponent` is either a constant `Price` or a `TieredPrice`.
@@ -81,6 +133,7 @@ The cost functions are the same as for constant prices. `price(c)` for a tiered 
 |-|-|
 |`peak(r)`|The heat power peak of the power price component with `reference` name (`r`) in the same tariff.|
 |`energy(r)`|The heat energy of the energy price component with `reference` name (`r`) in the same tariff, accumulated over `tierPeriod`.|
+|`parameter(r)`|The value of the customer parameter with `reference` name (`r`) in `customerParameters` of the same tariff, for example the power signature.|
 
 #### Example: constant price
 For contrast, a fixed monthly fee that is the same for every customer uses a constant `Price`.
