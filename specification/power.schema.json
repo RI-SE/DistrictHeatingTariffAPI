@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema",
   "definitions": {
     "PowerPriceComponent": {
-      "description": "A time period in which power price details are defined. Price components can be overlapping in time to define the full price for one time period. Represents the district heating demand/effect charge (effektavgift), typically based on peak heat power (kW) drawn during a billing period.",
+      "description": "A time period in which power price details are defined. Price components can be overlapping in time to define the full price for one time period. Represents the district heating demand/effect charge (effektavgift), based either on peak heat power (kW) measured for the facility or on a customer specific power value such as the power signature (effektsignatur).",
       "type": "object",
       "properties": {
         "id": {
@@ -15,10 +15,20 @@
           "$ref": "common.schema.json#/definitions/Description"
         },
         "type": {
+          "description": "Type describes where the power quantity of the price component comes from.\n- peak: a heat power peak measured for the facility, identified as described by peakIdentificationSettings.\n- dynamic: a time differentiated price published through the prices endpoint, see url.\n- parameter: a customer specific value that is not measured and not provided by this API, for example the power signature (effektsignatur). The property parameter states which customer parameter of the tariff that is used.",
           "type": "string",
-          "pattern": "peak|dynamic",
+          "enum": [
+            "peak",
+            "dynamic",
+            "parameter"
+          ],
           "example": "peak",
           "default": "peak"
+        },
+        "parameter": {
+          "description": "The reference of the customer parameter, in customerParameters of the tariff, whose value is the power quantity of this price component. Required when type is parameter and not used otherwise.",
+          "type": "string",
+          "example": "powerSignature"
         },
         "reference": {
           "description": "Reference to be used to identify this recurring price period in the cost function.",
@@ -51,6 +61,13 @@
           "example": "/prices?product=EFFEKT_500KW",
           "additionalProperties": false
         },
+        "pricedPeriod": {
+          "description": "The period that the price applies to, for example P1Y for a price per kW and year. When it is longer than the billing period of the tariff, the cost is divided evenly over the billing periods, so a price per year is charged with one twelfth each month. When omitted, the price applies to one billing period.",
+          "allOf": [
+            { "$ref": "time.schema.json#/definitions/Duration" }
+          ],
+          "example": "P1Y"
+        },
         "peakIdentificationSettings": {
           "$ref": "power.schema.json#/definitions/PeakIdentificationSettings"
         },
@@ -67,6 +84,39 @@
         "type",
         "reference",
         "validPeriod"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "peak",
+                "dynamic"
+              ]
+            },
+            "parameter": {
+              "not": {}
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "parameter"
+              ]
+            },
+            "parameter": {
+              "type": "string"
+            },
+            "peakIdentificationSettings": {
+              "not": {}
+            }
+          },
+          "required": [
+            "parameter"
+          ]
+        }
       ],
       "additionalProperties": false
     },

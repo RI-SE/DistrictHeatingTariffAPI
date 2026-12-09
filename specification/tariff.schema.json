@@ -47,6 +47,13 @@
         "billingPeriod": {
           "$ref": "time.schema.json#/definitions/Duration"
         },
+        "customerParameters": {
+          "description": "Customer specific quantities that the tariff depends on and that have to be obtained from the customer, for example the power signature (effektsignatur). Can be omitted when the tariff has no such dependency.",
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/definitions/CustomerParameter"
+          }
+        },
         "fixedPrice": {
           "$ref": "tariff.schema.json#/definitions/FixedPrice"
         },
@@ -141,7 +148,7 @@
       "additionalProperties": false
     },
     "PowerPrice": {
-      "description": "Prices with parameters that defines heat power peak identification and price calculation for the power/effect component of the tariff. Required on every tariff; use an empty components array if the tariff has no power/effect charge.",
+      "description": "Prices with parameters that defines heat power peak identification and price calculation for the power/effect component of the tariff. A component is priced either on a measured heat power peak or on a customer parameter such as the power signature (effektsignatur). Required on every tariff; use an empty components array if the tariff has no power/effect charge.",
       "type": "object",
       "properties": {
         "id": {

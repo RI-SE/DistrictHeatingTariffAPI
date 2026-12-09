@@ -26,6 +26,34 @@
       "example": "SE-VAXHOLM-000123",
       "additionalProperties": false
     },
+    "CustomerParameter": {
+      "description": "A customer specific quantity that the tariff depends on and that is not provided by this API, for example the power signature (effektsignatur) of a facility. The value has to be obtained from the customer or the customer's contract. The tariff only states that the dependency exists, not how the value has been determined.",
+      "type": "object",
+      "properties": {
+        "reference": {
+          "description": "Reference to be used to identify this customer parameter in price components and in pseudo code functions.",
+          "type": "string",
+          "example": "powerSignature"
+        },
+        "name": {
+          "$ref": "common.schema.json#/definitions/Name"
+        },
+        "description": {
+          "$ref": "common.schema.json#/definitions/Description"
+        },
+        "unit": {
+          "description": "Unit of the value of the customer parameter (e.g., kW).",
+          "type": "string",
+          "example": "kW"
+        }
+      },
+      "required": [
+        "reference",
+        "name",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
     "TariffMapping": {
       "type": "object",
       "properties": {

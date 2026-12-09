@@ -1,0 +1,120 @@
+{
+  "tariffs": [
+    {
+      "id": "0d1e2c56-6a0e-4b8f-9a57-3c1f0f4f6a21",
+      "name": "Företag, effektsignatur",
+      "description": "Minimal sample showing a power fee based on a customer parameter instead of a measured peak. The annual fee is the power signature (effektsignatur) of the facility multiplied with a price per kW. The power signature is customer specific and is not provided by this API. All prices are invented for the sample.",
+      "published": "2026-01-01T00:00:00+01:00",
+      "validPeriod": {
+        "fromIncluding": "2026-01-01",
+        "toExcluding": "2027-01-01"
+      },
+      "timeZone": "Europe/Stockholm",
+      "companyName": "Exempel Fjärrvärme AB",
+      "companyOrgNo": "123456-7890",
+      "product": "heat.consume.business.signature",
+      "direction": "consumption",
+      "billingPeriod": "P1M",
+      "customerParameters": [
+        {
+          "reference": "powerSignature",
+          "name": "Effektsignatur",
+          "description": "The power signature of the facility in kW, as determined by the district heating company. The value is stated in the customer's contract or invoice.",
+          "unit": "kW"
+        }
+      ],
+      "fixedPrice": {
+        "id": "a3c2f6f0-0e0b-4f0e-8f43-6d0b6a7f9c11",
+        "name": "Fixed prices",
+        "description": "Tiered price, stepped, where the tier is selected by the power signature.",
+        "costFunction": "sum(price(c))",
+        "components": [
+          {
+            "id": "5f0c7a8e-2f1d-4a36-9d0b-1d3f5e7a9b22",
+            "name": "Fixed fee",
+            "description": "Annual fixed fee selected by the customer parameter with reference powerSignature.",
+            "type": "public",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "currency": "SEK",
+              "tierUnit": "kW",
+              "tierBasis": "parameter(powerSignature)",
+              "tierMode": "stepped",
+              "tiers": [
+                { "fromIncluding": 0, "priceExVat": 4000, "priceIncVat": 5000 },
+                { "fromIncluding": 100, "priceExVat": 12000, "priceIncVat": 15000 }
+              ]
+            },
+            "pricedPeriod": "P1Y"
+          }
+        ]
+      },
+      "energyPrice": {
+        "id": "b8d4e2a1-7c3f-4e59-8a6d-2e4f6a8c0d33",
+        "name": "Energy prices",
+        "description": "One constant price for the whole year, to keep the sample short.",
+        "costFunction": "sum(energy(c)*price(c))",
+        "components": [
+          {
+            "id": "c9e5f3b2-8d40-4f6a-9b7e-3f5a7b9d1e44",
+            "name": "Heat energy price",
+            "description": "Price per MWh of delivered heat energy.",
+            "type": "fixed",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 500,
+              "priceIncVat": 625,
+              "currency": "SEK"
+            },
+            "unit": "MWh",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "powerPrice": {
+        "id": "d0f6a4c3-9e51-4a7b-8c8f-4a6b8c0e2f55",
+        "name": "Power prices",
+        "description": "Annual fee per kW of power signature. With monthly billing, one twelfth of the annual fee is charged each month.",
+        "costFunction": "sum(peak(c)*price(c))",
+        "components": [
+          {
+            "id": "e1a7b5d4-0f62-4b8c-9d90-5b7c9d1f3a66",
+            "name": "Power fee",
+            "description": "Price per kW of power signature and year.",
+            "type": "parameter",
+            "parameter": "powerSignature",
+            "reference": "main",
+            "validPeriod": {
+              "fromIncluding": "2026-01-01",
+              "toExcluding": "2027-01-01"
+            },
+            "price": {
+              "priceExVat": 800,
+              "priceIncVat": 1000,
+              "currency": "SEK"
+            },
+            "unit": "kW",
+            "pricedPeriod": "P1Y",
+            "recurringPeriods": []
+          }
+        ]
+      },
+      "efficiencyPrice": {
+        "id": "f2b8c6e5-1a73-4c9d-8ea1-6c8d0e2a4b77",
+        "name": "Efficiency prices",
+        "description": "Left empty in this sample.",
+        "costFunction": "sum(volume(c)*price(c))",
+        "components": []
+      }
+    }
+  ],
+  "calendarPatterns": []
+}

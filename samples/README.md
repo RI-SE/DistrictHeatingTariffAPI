@@ -23,6 +23,14 @@ This directory contains sample JSON responses demonstrating district heating tar
   - `efficiencyPrice`: empty
   - See [DEVELOPER_GUIDE.md](../DEVELOPER_GUIDE.md#tieredprice-stafflade-priser) for how tiered prices work
 
+**[power-signature-tariffs-response.json](power-signature-tariffs-response.json)**
+- **Företag, effektsignatur** (business): a minimal tariff whose only purpose is to show a power fee based on a customer parameter instead of a measured peak. All prices are invented.
+  - `customerParameters`: declares the power signature (effektsignatur) as a customer specific value in kW that is not provided by the API
+  - `powerPrice`: a component with `type` `parameter`, priced per kW of power signature and year (`pricedPeriod` `P1Y`), charged with one twelfth each month
+  - `fixedPrice`: annual fixed fee as a `stepped` tiered price, selected by the power signature (`tierBasis` `parameter(powerSignature)`)
+  - `energyPrice`: one constant price; `efficiencyPrice`: empty
+  - See [DEVELOPER_GUIDE.md](../DEVELOPER_GUIDE.md#customerparameter-effektsignatur) for how customer parameters work
+
 ## Why these two examples
 
 Comparing a real business and private tariff from the same operator shows the range the spec needs to cover:
@@ -34,7 +42,7 @@ Comparing a real business and private tariff from the same operator shows the ra
 
 - **Fixed prices**: subscription/network fee, billed monthly or annually
 - **Energy prices**: price per unit of delivered heat energy (kWh for residential-scale, MWh for business-scale in these samples), which may vary by season or by calendar month
-- **Power prices**: effect/demand charge based on peak heat power (kW) during a billing period - required on every tariff, but may be an empty component list
+- **Power prices**: effect/demand charge based on peak heat power (kW) during a billing period, or on a customer specific power value such as the power signature - required on every tariff, but may be an empty component list
 - **Efficiency prices**: district-heating-specific charge for how efficiently a facility uses the heating medium, either per m³ delivered or per °C of return-temperature deviation from a reference - required on every tariff, but may be an empty component list
 - **Valid periods**: date ranges for price applicability
 - **Billing periods**: typically monthly (`P1M`)
