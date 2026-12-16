@@ -3,7 +3,7 @@
     {
       "id": "eba9dfe0-94ad-45e4-a3f0-9d42e391da84",
       "name": "Företag - Abonnerad Effekt",
-      "description": "Illustrative Göteborg Energi 2026 Abonnerad Effekt tariff covering all six subscribed-power brackets. TieredPrice structure and tier values are taken from RI-SE/DistrictHeatingTariffAPI feature/tiered-prices at d77f03ae832ad7f5f4709f57ffa9639c73f754c0. Uses contracted subscribed power, not measured peaks. Monthly energy and residential rates retain the existing sample values; they have not been reverified in this update. Return-temperature periods follow the price table (October-April); the same page also says October-May in prose. Product identifiers, UUIDs and publication timestamp are sample metadata, not operator-issued.",
+      "description": "Illustrative Göteborg Energi 2026 Abonnerad Effekt tariff covering all six subscribed-power brackets. Fixed and power tier amounts follow the updated table in samples/tiered-tariffs-response.json at main 7bced66ac34be8e0e3d982621a030fcad2c24f59. Billing uses contracted subscribed power, not measured peaks. Other price components retain the previously researched sample rates and have not been reverified in this update. Return-temperature periods follow the price table (October-April); the same source also says October-May in prose. UUIDs, product and publication timestamp are sample metadata. Customer-parameter declarations and priced periods follow main at 7bced66ac34be8e0e3d982621a030fcad2c24f59.",
       "published": "2026-01-01T00:00:00+01:00",
       "validPeriod": {
         "fromIncluding": "2026-01-01",
@@ -24,7 +24,7 @@
           {
             "id": "ef1ae7a6-dbaf-4695-8070-3e5bba47ca89",
             "name": "Fixed effect fee",
-            "description": "Annual fixed fee selected by contracted subscribed power in kW. Allocate the annual charge by billing days divided by days in the year. Tier thresholds and amounts follow the feature/tiered-prices sample; a quantity equal to a threshold belongs to the tier starting there. subscribedPower(main) is a sample-specific external input shared with the power component, not a method defined by the API. The existing sample records a conflicting official calculation example of 10,530 SEK for the first tier versus 10,870 SEK in the table.",
+            "description": "Annual fixed fee selected by parameter(subscribedPower). Updated tier amounts follow the canonical Göteborg Energi table on main at 7bced66ac34be8e0e3d982621a030fcad2c24f59. The tariff uses the specification monthly allocation convention; exact operator invoice allocation remains outside this sample. The previously recorded first-tier calculation example (10530 SEK) conflicts with the table (10870 SEK).",
             "type": "public",
             "reference": "main",
             "validPeriod": {
@@ -34,7 +34,7 @@
             "price": {
               "currency": "SEK",
               "tierUnit": "kW",
-              "tierBasis": "subscribedPower(main)",
+              "tierBasis": "parameter(subscribedPower)",
               "tierMode": "stepped",
               "tiers": [
                 {
@@ -44,28 +44,28 @@
                 },
                 {
                   "fromIncluding": 100,
-                  "priceExVat": 15270,
-                  "priceIncVat": 19087.5
+                  "priceExVat": 16070,
+                  "priceIncVat": 20087.5
                 },
                 {
                   "fromIncluding": 250,
-                  "priceExVat": 27020,
-                  "priceIncVat": 33775.0
+                  "priceExVat": 29320,
+                  "priceIncVat": 36650.0
                 },
                 {
                   "fromIncluding": 500,
-                  "priceExVat": 51520,
-                  "priceIncVat": 64400.0
+                  "priceExVat": 58820,
+                  "priceIncVat": 73525.0
                 },
                 {
                   "fromIncluding": 1000,
-                  "priceExVat": 101520,
-                  "priceIncVat": 126900.0
+                  "priceExVat": 117820,
+                  "priceIncVat": 147275.0
                 },
                 {
                   "fromIncluding": 2500,
-                  "priceExVat": 229020,
-                  "priceIncVat": 286275.0
+                  "priceExVat": 270320,
+                  "priceIncVat": 337900.0
                 }
               ]
             },
@@ -300,14 +300,14 @@
       "powerPrice": {
         "id": "30cf6dbe-6675-4f28-8b56-b6766dee0786",
         "name": "Power prices",
-        "description": "Annual volume-tiered charge based on contracted subscribed power, allocated to billing periods by number of days. Both fixed and power tiers use the same subscribedPower(main) input. The schema has no dedicated subscribed-power type or annual pricedPeriod for power components.",
-        "costFunction": "sum(subscribedPower(main)*price(c))",
+        "description": "Customer-parameter power quantities. peak(c) resolves the declared parameter. pricedPeriod specifies annual or monthly rates; annual components are divided evenly over twelve monthly billing periods. No peak-identification settings are used.",
+        "costFunction": "sum(peak(c)*price(c))",
         "components": [
           {
             "id": "0282d487-828f-4ce9-88b0-577849ce442f",
             "name": "Effect fee",
-            "description": "Annual rate in SEK/kW/year. The whole contracted subscribed power is multiplied by the selected tier rate (volume mode), not priced progressively. Tier thresholds and amounts follow the feature/tiered-prices sample. The required type peak is a structural placeholder; no measured-peak identification is intended. subscribedPower(main) is a sample-specific external input in kW, not a method defined by the API. Allocate the annual charge by billing days divided by days in the year.",
-            "type": "peak",
+            "description": "Annual whole-power rate selected by parameter(subscribedPower). Updated tier amounts follow the canonical Göteborg Energi table on main at 7bced66ac34be8e0e3d982621a030fcad2c24f59. The tariff uses the specification monthly allocation convention; exact operator invoice allocation remains outside this sample. The previously recorded first-tier calculation example (10530 SEK) conflicts with the table (10870 SEK).",
+            "type": "parameter",
             "reference": "main",
             "validPeriod": {
               "fromIncluding": "2026-01-01",
@@ -320,39 +320,41 @@
               "tiers": [
                 {
                   "fromIncluding": 0,
+                  "priceExVat": 1408,
+                  "priceIncVat": 1760.0
+                },
+                {
+                  "fromIncluding": 100,
+                  "priceExVat": 1356,
+                  "priceIncVat": 1695.0
+                },
+                {
+                  "fromIncluding": 250,
+                  "priceExVat": 1303,
+                  "priceIncVat": 1628.75
+                },
+                {
+                  "fromIncluding": 500,
+                  "priceExVat": 1244,
+                  "priceIncVat": 1555.0
+                },
+                {
+                  "fromIncluding": 1000,
                   "priceExVat": 1185,
                   "priceIncVat": 1481.25
                 },
                 {
-                  "fromIncluding": 100,
-                  "priceExVat": 1141,
-                  "priceIncVat": 1426.25
-                },
-                {
-                  "fromIncluding": 250,
-                  "priceExVat": 1094,
-                  "priceIncVat": 1367.5
-                },
-                {
-                  "fromIncluding": 500,
-                  "priceExVat": 1045,
-                  "priceIncVat": 1306.25
-                },
-                {
-                  "fromIncluding": 1000,
-                  "priceExVat": 995,
-                  "priceIncVat": 1243.75
-                },
-                {
                   "fromIncluding": 2500,
-                  "priceExVat": 944,
-                  "priceIncVat": 1180.0
+                  "priceExVat": 1124,
+                  "priceIncVat": 1405.0
                 }
               ],
-              "tierBasis": "subscribedPower(main)"
+              "tierBasis": "parameter(subscribedPower)"
             },
             "unit": "kW",
-            "recurringPeriods": []
+            "recurringPeriods": [],
+            "parameter": "subscribedPower",
+            "pricedPeriod": "P1Y"
           }
         ]
       },
@@ -409,7 +411,15 @@
             "recurringPeriods": []
           }
         ]
-      }
+      },
+      "customerParameters": [
+        {
+          "reference": "subscribedPower",
+          "name": "Subscribed power",
+          "unit": "kW",
+          "description": "Contracted subscribed power shared by fixed and power tiers. The value is obtained externally from the customer, contract or operator; this API declares the dependency and does not supply or calculate it."
+        }
+      ]
     },
     {
       "id": "d325bf96-823d-4c5d-ab2c-b48cfde9fa83",

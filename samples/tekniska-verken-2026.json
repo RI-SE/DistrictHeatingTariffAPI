@@ -3,7 +3,7 @@
     {
       "id": "f18a4364-43ca-5099-b0ae-02bec1c3dd38",
       "name": "Linköping business – conventional network",
-      "description": "All four published demand brackets in one tariff: 5–50, 51–250, 251–1000 and 1001+ kW. operatorBillingSignatureKw(main) is the operator-normalized demand used for integer bracket selection; fractional rounding is not inferred. Product eligibility requires at least 5 kW. Source: https://www.tekniskaverken.se/foretag/fjarrvarme/priser TieredPrice follows feature/tiered-prices at d77f03ae832ad7f5f4709f57ffa9639c73f754c0. Sample UUIDs, product and publication timestamp are not operator-issued; sources and limitations are in samples/README.md.",
+      "description": "All four published demand brackets in one tariff: 5–50, 51–250, 251–1000 and 1001+ kW. parameter(powerSignature) is the operator-normalized demand used for integer bracket selection; fractional rounding is not inferred. Product eligibility requires at least 5 kW. Source: https://www.tekniskaverken.se/foretag/fjarrvarme/priser Sample UUIDs, product and publication timestamp are not operator-issued; sources and limitations are in samples/README.md. Customer-parameter declarations and priced periods follow main at 7bced66ac34be8e0e3d982621a030fcad2c24f59.",
       "published": "2026-01-01T00:00:00+01:00",
       "validPeriod": {
         "fromIncluding": "2026-01-01",
@@ -24,7 +24,7 @@
           {
             "id": "33ddc0a2-770e-5b43-9764-6e8d8d9dc450",
             "name": "Annual fixed fee",
-            "description": "All published integer demand brackets. First tier begins at 0 under TieredPrice, but the product starts at 5 kW. Use the same externally operator-normalized signature basis for fixed and power tiers. Billing signature is the average of the latest two annual signatures evaluated at -17.6 °C; daily energy / 24 hours is related to outdoor temperature during November-March.",
+            "description": "Annual fixed fee with all published integer brackets selected by parameter(powerSignature). First tier begins at zero, but product starts at 5 kW. Signature determination and fractional rounding are external operator rules.",
             "type": "public",
             "reference": "main",
             "validPeriod": {
@@ -34,7 +34,7 @@
             "price": {
               "currency": "SEK",
               "tierUnit": "kW",
-              "tierBasis": "operatorBillingSignatureKw(main)",
+              "tierBasis": "parameter(powerSignature)",
               "tierMode": "stepped",
               "tiers": [
                 {
@@ -164,14 +164,14 @@
       "powerPrice": {
         "id": "ab882382-16b8-58db-992a-4125dbf1ce8e",
         "name": "Power prices",
-        "description": "Annual SEK/kW whole-demand rate, not a monthly or progressive rate. operatorBillingSignatureKw(main) and billingDays() are sample-specific external operator inputs; the source uses days/365 in 2026.",
-        "costFunction": "operatorBillingSignatureKw(main)*price(main)*billingDays()/365",
+        "description": "Annual parameter rate with explicit calendar correction. pricedPeriod P1Y applies the specification division by twelve; the costFunction factor 12*billingDays()/365 then reproduces the documented operator days/365 allocation without double prorating. billingDays() remains sample-specific pseudocode, not an API method.",
+        "costFunction": "sum(peak(c)*price(c))*12*billingDays()/365",
         "components": [
           {
             "id": "d2db8562-4b80-59ad-a04f-12623c668160",
             "name": "Annual demand charge",
-            "description": "All published integer demand brackets. First tier begins at 0 under TieredPrice, but the product starts at 5 kW. Use the same externally operator-normalized signature basis for fixed and power tiers. Billing signature is the average of the latest two annual signatures evaluated at -17.6 °C; daily energy / 24 hours is related to outdoor temperature during November-March.",
-            "type": "peak",
+            "description": "Annual whole-demand rate with all published integer brackets selected by parameter(powerSignature). First tier begins at zero, but product starts at 5 kW. Signature determination and fractional rounding are external operator rules.",
+            "type": "parameter",
             "reference": "main",
             "validPeriod": {
               "fromIncluding": "2026-01-01",
@@ -180,7 +180,7 @@
             "price": {
               "currency": "SEK",
               "tierUnit": "kW",
-              "tierBasis": "operatorBillingSignatureKw(main)",
+              "tierBasis": "parameter(powerSignature)",
               "tierMode": "volume",
               "tiers": [
                 {
@@ -205,7 +205,9 @@
                 }
               ]
             },
-            "unit": "kW"
+            "unit": "kW",
+            "parameter": "powerSignature",
+            "pricedPeriod": "P1Y"
           }
         ]
       },
@@ -254,12 +256,20 @@
             "recurringPeriods": []
           }
         ]
-      }
+      },
+      "customerParameters": [
+        {
+          "reference": "powerSignature",
+          "name": "Billing power signature",
+          "unit": "kW",
+          "description": "Operator-normalized average of the latest two annual signatures evaluated at -17.6 °C, including applicable bracket rounding. Product starts at 5 kW. The value is obtained externally from the customer, contract or operator; this API declares the dependency and does not supply or calculate it."
+        }
+      ]
     },
     {
       "id": "77291a91-de83-5c2d-ac54-6554f3ca0978",
       "name": "Linköping villa – ordinary contract",
-      "description": "Annual fee max(6900, 1350 + 370*W) SEK including VAT, where W is previous December-February MWh, normal-year-corrected using SMHI. No separate demand or heating-medium flow charge. Source: https://www.tekniskaverken.se/privat/fjarrvarme/priser Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "description": "Annual fee max(6900, 1350 + 370*W) SEK including VAT, where W is previous December-February MWh, normal-year-corrected using SMHI. No separate demand or heating-medium flow charge. Source: https://www.tekniskaverken.se/privat/fjarrvarme/priser Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md. Customer-parameter declarations and priced periods follow main at 7bced66ac34be8e0e3d982621a030fcad2c24f59.",
       "published": "2026-01-01T00:00:00+01:00",
       "validPeriod": {
         "fromIncluding": "2026-01-01",
@@ -274,8 +284,8 @@
       "fixedPrice": {
         "id": "0864e478-b160-5d69-b4e0-76ede133ad8e",
         "name": "Fixed prices",
-        "description": "Constant annual minimum plus graduated increment. price(winter) resolves to the average tier rate over the previous-winter quantity as defined by TieredPrice, so multiplying by that quantity charges only its portion above 15 MWh. normalizedPreviousWinterMWh() and billingDays() are external sample-specific inputs.",
-        "costFunction": "(price(base)+normalizedPreviousWinterMWh()*price(winter))*billingDays()/365",
+        "description": "Annual minimum plus graduated increment using parameter(previousWinterEnergy). price(winter) is the average resolved graduated rate. With annual priced periods and monthly allocation, factor 12*billingDays()/365 preserves the existing sample days/365 convention rather than applying it twice. This villa day allocation remains a sample convention; operator invoice allocation is unverified. billingDays() is sample-specific pseudocode.",
+        "costFunction": "(price(base)+parameter(previousWinterEnergy)*price(winter))*12*billingDays()/365",
         "components": [
           {
             "id": "dd2d97eb-9cc9-5062-8e1f-c696a91e9066",
@@ -307,7 +317,7 @@
             "price": {
               "currency": "SEK",
               "tierUnit": "MWh",
-              "tierBasis": "normalizedPreviousWinterMWh()",
+              "tierBasis": "parameter(previousWinterEnergy)",
               "tierMode": "graduated",
               "tiers": [
                 {
@@ -437,7 +447,15 @@
         "description": "No separate charge listed for this product.",
         "costFunction": "sum(volume(c)*price(c))",
         "components": []
-      }
+      },
+      "customerParameters": [
+        {
+          "reference": "previousWinterEnergy",
+          "name": "Normalized previous-winter energy",
+          "unit": "MWh",
+          "description": "Normal-year-corrected previous December-February MWh; determines the annual fee increment above 15 MWh. The value is obtained externally from the customer, contract or operator; this API declares the dependency and does not supply or calculate it."
+        }
+      ]
     }
   ],
   "calendarPatterns": []

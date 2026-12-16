@@ -3,7 +3,7 @@
     {
       "id": "8e10d9cd-e87b-5944-b5e8-88cd2057bfbe",
       "name": "Uppsala business – standard",
-      "description": "2026 normal price table. Spetsig applies when annual energy in MWh / maximum hourly-average demand in kW < 1.2 over May-April; standard is the ordinary product. Legal entity metadata is the current supplier as checked in December 2026, not a reconstruction of the supplier before the 2026 reorganisation. Seasonal and detailed billing methodology is supplementary current guidance and needs confirmation for the applicable 2026 contract. Sources: https://www.vattenfall.se/siteassets/2.-foretag/fjarrvarme/priser/prispolicy-och-prognos/prisandringsmodell-uppsala-2025.pdf and https://www.vattenfall.se/foretag/varme-kyla/fjarrvarme/priser/prismodell/ Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "description": "2026 normal price table. Spetsig applies when annual energy in MWh / maximum hourly-average demand in kW < 1.2 over May-April; standard is the ordinary product. Legal entity metadata is the current supplier as checked in December 2026, not a reconstruction of the supplier before the 2026 reorganisation. Seasonal and detailed billing methodology is supplementary current guidance and needs confirmation for the applicable 2026 contract. Sources: https://www.vattenfall.se/siteassets/2.-foretag/fjarrvarme/priser/prispolicy-och-prognos/prisandringsmodell-uppsala-2025.pdf and https://www.vattenfall.se/foretag/varme-kyla/fjarrvarme/priser/prismodell/ Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md. Customer-parameter declarations and priced periods follow main at 7bced66ac34be8e0e3d982621a030fcad2c24f59.",
       "published": "2026-01-01T00:00:00+01:00",
       "validPeriod": {
         "fromIncluding": "2026-01-01",
@@ -123,14 +123,14 @@
       "powerPrice": {
         "id": "48a3c20f-cb41-56e9-965b-c44ce35d8765",
         "name": "Power prices",
-        "description": "sumDailySubscribedKw(c), newChargeableExcessKw(c) and daysInYear() are sample-specific external inputs/functions, not API methods. newChargeableExcessKw includes only unbilled events under the actual contract. Spetsig classification uses an hourly maximum; excess billing uses daily averages.",
-        "costFunction": "sumDailySubscribedKw(subscription)*price(subscription)/daysInYear()+newChargeableExcessKw(excess)*price(excess)",
+        "description": "Customer-parameter power quantities. peak(c) resolves the declared parameter. pricedPeriod specifies annual or monthly rates; annual components are divided evenly over twelve monthly billing periods. No peak-identification settings are used.",
+        "costFunction": "sum(peak(c)*price(c))",
         "components": [
           {
             "id": "9f4cbedf-e8b7-51b0-a8c6-187129a2e254",
             "name": "Annual subscribed demand",
-            "description": "Annual contracted demand rate. Use actual subscribed capacity effective on each billing day, including increases after an excess event. Annual apportionment by days is a sample convention; the 2026 price table does not confirm invoice apportionment.",
-            "type": "peak",
+            "description": "Annual contracted capacity rate, allocated evenly by pricedPeriod P1Y. The 2026 rate table does not confirm invoice apportionment; equal-month allocation is the specification convention, replacing the old sample daily-allocation convention.",
+            "type": "parameter",
             "reference": "subscription",
             "validPeriod": {
               "fromIncluding": "2026-01-01",
@@ -141,13 +141,15 @@
               "priceIncVat": 1657.5,
               "currency": "SEK"
             },
-            "unit": "kW"
+            "unit": "kW",
+            "parameter": "billingPeriodSubscribedPower",
+            "pricedPeriod": "P1Y"
           },
           {
             "id": "1f67b781-d7ad-5a16-bdad-a32d3f91a94e",
             "name": "One-off excess-demand event",
-            "description": "Bill only new chargeable excess events on the next invoice, not every month. Current guidance uses daily-average measured demand capped at recommended demand, minus current subscription, floored at zero. Subscription increases after the event, capped at recommended demand. No charge when subscription follows the operator recommendation.",
-            "type": "peak",
+            "description": "One-off rate for newly chargeable excess kW supplied by the customer parameter for this invoice only. pricedPeriod P1M avoids annual allocation. Daily-average exceedance and subsequent subscription changes must be handled externally under the actual contract; this is not an automatically recurring monthly fee.",
+            "type": "parameter",
             "reference": "excess",
             "validPeriod": {
               "fromIncluding": "2026-01-01",
@@ -158,7 +160,9 @@
               "priceIncVat": 3313.75,
               "currency": "SEK"
             },
-            "unit": "kW"
+            "unit": "kW",
+            "parameter": "newChargeableExcessPower",
+            "pricedPeriod": "P1M"
           }
         ]
       },
@@ -245,12 +249,26 @@
             "recurringPeriods": []
           }
         ]
-      }
+      },
+      "customerParameters": [
+        {
+          "reference": "billingPeriodSubscribedPower",
+          "name": "Billing-period subscribed power",
+          "unit": "kW",
+          "description": "Customer-supplied effective subscribed capacity for this billing period, including applicable changes after excess events. A billing snapshot is required; the API does not determine the contract-change history. The value is obtained externally from the customer, contract or operator; this API declares the dependency and does not supply or calculate it."
+        },
+        {
+          "reference": "newChargeableExcessPower",
+          "name": "New chargeable excess power",
+          "unit": "kW",
+          "description": "Only newly billable, unbilled excess events for this invoice, determined externally under the contract. Zero when none is chargeable; never reuse an event on later invoices. The value is obtained externally from the customer, contract or operator; this API declares the dependency and does not supply or calculate it."
+        }
+      ]
     },
     {
       "id": "54cdbbe9-fee3-526a-8eae-b3f85a06c215",
       "name": "Uppsala business – spetsig",
-      "description": "2026 normal price table. Spetsig applies when annual energy in MWh / maximum hourly-average demand in kW < 1.2 over May-April; standard is the ordinary product. Legal entity metadata is the current supplier as checked in December 2026, not a reconstruction of the supplier before the 2026 reorganisation. Seasonal and detailed billing methodology is supplementary current guidance and needs confirmation for the applicable 2026 contract. Sources: https://www.vattenfall.se/siteassets/2.-foretag/fjarrvarme/priser/prispolicy-och-prognos/prisandringsmodell-uppsala-2025.pdf and https://www.vattenfall.se/foretag/varme-kyla/fjarrvarme/priser/prismodell/ Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "description": "2026 normal price table. Spetsig applies when annual energy in MWh / maximum hourly-average demand in kW < 1.2 over May-April; standard is the ordinary product. Legal entity metadata is the current supplier as checked in December 2026, not a reconstruction of the supplier before the 2026 reorganisation. Seasonal and detailed billing methodology is supplementary current guidance and needs confirmation for the applicable 2026 contract. Sources: https://www.vattenfall.se/siteassets/2.-foretag/fjarrvarme/priser/prispolicy-och-prognos/prisandringsmodell-uppsala-2025.pdf and https://www.vattenfall.se/foretag/varme-kyla/fjarrvarme/priser/prismodell/ Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md. Customer-parameter declarations and priced periods follow main at 7bced66ac34be8e0e3d982621a030fcad2c24f59.",
       "published": "2026-01-01T00:00:00+01:00",
       "validPeriod": {
         "fromIncluding": "2026-01-01",
@@ -370,14 +388,14 @@
       "powerPrice": {
         "id": "c5b5ad9c-49af-5766-ae0b-2d699a11fa86",
         "name": "Power prices",
-        "description": "sumDailySubscribedKw(c), newChargeableExcessKw(c) and daysInYear() are sample-specific external inputs/functions, not API methods. newChargeableExcessKw includes only unbilled events under the actual contract. Spetsig classification uses an hourly maximum; excess billing uses daily averages.",
-        "costFunction": "sumDailySubscribedKw(subscription)*price(subscription)/daysInYear()+newChargeableExcessKw(excess)*price(excess)",
+        "description": "Customer-parameter power quantities. peak(c) resolves the declared parameter. pricedPeriod specifies annual or monthly rates; annual components are divided evenly over twelve monthly billing periods. No peak-identification settings are used.",
+        "costFunction": "sum(peak(c)*price(c))",
         "components": [
           {
             "id": "6dda8531-e96a-53a7-9615-7ff16d7c038c",
             "name": "Annual subscribed demand",
-            "description": "Annual contracted demand rate. Use actual subscribed capacity effective on each billing day, including increases after an excess event. Annual apportionment by days is a sample convention; the 2026 price table does not confirm invoice apportionment.",
-            "type": "peak",
+            "description": "Annual contracted capacity rate, allocated evenly by pricedPeriod P1Y. The 2026 rate table does not confirm invoice apportionment; equal-month allocation is the specification convention, replacing the old sample daily-allocation convention.",
+            "type": "parameter",
             "reference": "subscription",
             "validPeriod": {
               "fromIncluding": "2026-01-01",
@@ -388,13 +406,15 @@
               "priceIncVat": 2155.0,
               "currency": "SEK"
             },
-            "unit": "kW"
+            "unit": "kW",
+            "parameter": "billingPeriodSubscribedPower",
+            "pricedPeriod": "P1Y"
           },
           {
             "id": "71ad55b6-630c-5f99-8b8f-9cb79b4a97ac",
             "name": "One-off excess-demand event",
-            "description": "Bill only new chargeable excess events on the next invoice, not every month. Current guidance uses daily-average measured demand capped at recommended demand, minus current subscription, floored at zero. Subscription increases after the event, capped at recommended demand. No charge when subscription follows the operator recommendation.",
-            "type": "peak",
+            "description": "One-off rate for newly chargeable excess kW supplied by the customer parameter for this invoice only. pricedPeriod P1M avoids annual allocation. Daily-average exceedance and subsequent subscription changes must be handled externally under the actual contract; this is not an automatically recurring monthly fee.",
+            "type": "parameter",
             "reference": "excess",
             "validPeriod": {
               "fromIncluding": "2026-01-01",
@@ -405,7 +425,9 @@
               "priceIncVat": 4311.25,
               "currency": "SEK"
             },
-            "unit": "kW"
+            "unit": "kW",
+            "parameter": "newChargeableExcessPower",
+            "pricedPeriod": "P1M"
           }
         ]
       },
@@ -492,7 +514,21 @@
             "recurringPeriods": []
           }
         ]
-      }
+      },
+      "customerParameters": [
+        {
+          "reference": "billingPeriodSubscribedPower",
+          "name": "Billing-period subscribed power",
+          "unit": "kW",
+          "description": "Customer-supplied effective subscribed capacity for this billing period, including applicable changes after excess events. A billing snapshot is required; the API does not determine the contract-change history. The value is obtained externally from the customer, contract or operator; this API declares the dependency and does not supply or calculate it."
+        },
+        {
+          "reference": "newChargeableExcessPower",
+          "name": "New chargeable excess power",
+          "unit": "kW",
+          "description": "Only newly billable, unbilled excess events for this invoice, determined externally under the contract. Zero when none is chargeable; never reuse an event on later invoices. The value is obtained externally from the customer, contract or operator; this API declares the dependency and does not supply or calculate it."
+        }
+      ]
     },
     {
       "id": "bcfc694f-061c-5016-8ea5-2fb880e93f43",

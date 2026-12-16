@@ -3,7 +3,7 @@
     {
       "id": "51201dc5-add7-5eb1-83d8-9e6caa97b3b7",
       "name": "Stockholm business – normal tariff",
-      "description": "All five capacity brackets in one tariff. Billing capacity is operator recommended daily-average capacity at -10 °C, minimum 10 kW. operatorBillingCapacityKw(main) is the operator-normalized bracket-selection quantity; fractional-boundary rounding is not inferred. Source: https://www.stockholmexergi.se/wp-content/uploads/2026/04/Normalprislista_fjarrvarme_2026-1.pdf TieredPrice follows feature/tiered-prices at d77f03ae832ad7f5f4709f57ffa9639c73f754c0. Sample UUIDs, product and publication timestamp are not operator-issued; sources and limitations are in samples/README.md.",
+      "description": "All five capacity brackets in one tariff. Billing capacity is operator recommended daily-average capacity at -10 °C, minimum 10 kW. parameter(billingCapacity) is the operator-normalized bracket-selection quantity; fractional-boundary rounding is not inferred. Source: https://www.stockholmexergi.se/wp-content/uploads/2026/04/Normalprislista_fjarrvarme_2026-1.pdf Sample UUIDs, product and publication timestamp are not operator-issued; sources and limitations are in samples/README.md. Customer-parameter declarations and priced periods follow main at 7bced66ac34be8e0e3d982621a030fcad2c24f59.",
       "published": "2026-01-01T00:00:00+01:00",
       "validPeriod": {
         "fromIncluding": "2026-01-01",
@@ -24,7 +24,7 @@
           {
             "id": "dbb7fb90-0884-5501-b84b-f245bf84519f",
             "name": "Annual fixed fee",
-            "description": "All published capacity brackets. First tier starts at 0 as required by TieredPrice, but the product requires at least 10 kW. The whole capacity selects one tier; no progressive charging. Fixed and demand components share the same operator-normalized capacity basis.",
+            "description": "Annual fixed fee with all published capacity brackets, selected by parameter(billingCapacity). First tier begins at zero, but product eligibility requires at least 10 kW. No progressive charging or inferred fractional rounding.",
             "type": "public",
             "reference": "main",
             "validPeriod": {
@@ -34,7 +34,7 @@
             "price": {
               "currency": "SEK",
               "tierUnit": "kW",
-              "tierBasis": "operatorBillingCapacityKw(main)",
+              "tierBasis": "parameter(billingCapacity)",
               "tierMode": "stepped",
               "tiers": [
                 {
@@ -151,14 +151,14 @@
       "powerPrice": {
         "id": "3ac6cee6-a617-5c6d-a6ed-2da43c1c80f6",
         "name": "Power prices",
-        "description": "Annual whole-capacity charge; operatorBillingCapacityKw(main) is a sample-specific external operator input, not an API method. Allocate the annual amount by billing days/year days.",
-        "costFunction": "operatorBillingCapacityKw(main)*price(main)*billingDays()/daysInYear()",
+        "description": "Customer-parameter power quantities. peak(c) resolves the declared parameter. pricedPeriod specifies annual or monthly rates; annual components are divided evenly over twelve monthly billing periods. No peak-identification settings are used.",
+        "costFunction": "sum(peak(c)*price(c))",
         "components": [
           {
             "id": "2859fa23-d8cb-5e72-a998-f3c5ba5d4596",
             "name": "Annual demand charge",
-            "description": "All published capacity brackets. First tier starts at 0 as required by TieredPrice, but the product requires at least 10 kW. The whole capacity selects one tier; no progressive charging. Fixed and demand components share the same operator-normalized capacity basis.",
-            "type": "peak",
+            "description": "Annual whole-capacity rate with all published capacity brackets, selected by parameter(billingCapacity). First tier begins at zero, but product eligibility requires at least 10 kW. No progressive charging or inferred fractional rounding.",
+            "type": "parameter",
             "reference": "main",
             "validPeriod": {
               "fromIncluding": "2026-01-01",
@@ -167,7 +167,7 @@
             "price": {
               "currency": "SEK",
               "tierUnit": "kW",
-              "tierBasis": "operatorBillingCapacityKw(main)",
+              "tierBasis": "parameter(billingCapacity)",
               "tierMode": "volume",
               "tiers": [
                 {
@@ -197,7 +197,9 @@
                 }
               ]
             },
-            "unit": "kW"
+            "unit": "kW",
+            "parameter": "billingCapacity",
+            "pricedPeriod": "P1Y"
           }
         ]
       },
@@ -256,12 +258,20 @@
             "recurringPeriods": []
           }
         ]
-      }
+      },
+      "customerParameters": [
+        {
+          "reference": "billingCapacity",
+          "name": "Billing capacity",
+          "unit": "kW",
+          "description": "Operator-normalized recommended daily-average capacity at -10 °C, minimum 10 kW, including applicable bracket rounding. The value is obtained externally from the customer, contract or operator; this API declares the dependency and does not supply or calculate it."
+        }
+      ]
     },
     {
       "id": "d0166336-58a4-5c7b-b517-332c46d070eb",
       "name": "Stockholm villa / smaller property – normal tariff",
-      "description": "All four bands selected from preceding calendar-year consumption, not current-period energy. previousCalendarYearConsumptionKwh(main) is the operator-normalized previous-year band-selection input; no implicit accumulation of the current year. Source: https://www.stockholmexergi.se/wp-content/uploads/2025/09/Prislista_Villa_och_mindre_fastighet_2026.pdf TieredPrice follows feature/tiered-prices at d77f03ae832ad7f5f4709f57ffa9639c73f754c0. Sample UUIDs, product and publication timestamp are not operator-issued; sources and limitations are in samples/README.md.",
+      "description": "All four bands selected from preceding calendar-year consumption, not current-period energy. parameter(previousYearConsumption) is the operator-normalized previous-year band-selection input; no implicit accumulation of the current year. Source: https://www.stockholmexergi.se/wp-content/uploads/2025/09/Prislista_Villa_och_mindre_fastighet_2026.pdf Sample UUIDs, product and publication timestamp are not operator-issued; sources and limitations are in samples/README.md. Customer-parameter declarations and priced periods follow main at 7bced66ac34be8e0e3d982621a030fcad2c24f59.",
       "published": "2026-01-01T00:00:00+01:00",
       "validPeriod": {
         "fromIncluding": "2026-01-01",
@@ -292,7 +302,7 @@
             "price": {
               "currency": "SEK",
               "tierUnit": "kWh",
-              "tierBasis": "previousCalendarYearConsumptionKwh(main)",
+              "tierBasis": "parameter(previousYearConsumption)",
               "tierMode": "stepped",
               "tiers": [
                 {
@@ -340,7 +350,7 @@
             "price": {
               "currency": "SEK",
               "tierUnit": "kWh",
-              "tierBasis": "previousCalendarYearConsumptionKwh(main)",
+              "tierBasis": "parameter(previousYearConsumption)",
               "tierMode": "volume",
               "tiers": [
                 {
@@ -383,7 +393,15 @@
         "description": "No separate charge listed for this product.",
         "costFunction": "sum(volume(c)*price(c))",
         "components": []
-      }
+      },
+      "customerParameters": [
+        {
+          "reference": "previousYearConsumption",
+          "name": "Previous calendar-year consumption",
+          "unit": "kWh",
+          "description": "Operator-normalized preceding calendar-year consumption selecting the fixed and energy bands; not current-period consumption. The value is obtained externally from the customer, contract or operator; this API declares the dependency and does not supply or calculate it."
+        }
+      ]
     }
   ],
   "calendarPatterns": []

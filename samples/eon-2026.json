@@ -3,7 +3,7 @@
     {
       "id": "99b9eb6c-671f-5d13-b330-1b28fbbee693",
       "name": "Malmö/Burlöv business – residential-buildings",
-      "description": "2026 normal tariff; no separate fixed charge listed. Monthly demand rate, not annual. Source: https://www.eon.se/content/dam/eon-se/swe-documents/swe-jamfor-fjarrvarmepriser-malmo-2026.pdf Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "description": "2026 normal tariff; no separate fixed charge listed. Monthly demand rate, not annual. Source: https://www.eon.se/content/dam/eon-se/swe-documents/swe-jamfor-fjarrvarmepriser-malmo-2026.pdf Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md. Customer-parameter declarations and priced periods follow main at 7bced66ac34be8e0e3d982621a030fcad2c24f59.",
       "published": "2026-01-01T00:00:00+01:00",
       "validPeriod": {
         "fromIncluding": "2026-01-01",
@@ -87,14 +87,14 @@
       "powerPrice": {
         "id": "4fec788f-5118-54da-9329-b3dabd4c6d7c",
         "name": "Power prices",
-        "description": "signatureDemandKw(main) is an externally supplied operator billing basis, not an API function. This rate is monthly and must not be divided by 12.",
-        "costFunction": "signatureDemandKw(main)*price(main)",
+        "description": "Customer-parameter power quantities. peak(c) resolves the declared parameter. pricedPeriod specifies annual or monthly rates; annual components are divided evenly over twelve monthly billing periods. No peak-identification settings are used.",
+        "costFunction": "sum(peak(c)*price(c))",
         "components": [
           {
             "id": "0e82d977-6ff3-529c-ae13-ff949a60a578",
             "name": "Monthly demand charge",
-            "description": "Monthly SEK/kW rate. Operator normally determines demand from the property heat-demand signature at -8 °C; not a monthly measured peak.",
-            "type": "peak",
+            "description": "Customer parameter powerSignature supplies this component quantity in kW. Monthly rate; no division by twelve.",
+            "type": "parameter",
             "reference": "main",
             "validPeriod": {
               "fromIncluding": "2026-01-01",
@@ -105,7 +105,9 @@
               "priceIncVat": 126.7875,
               "currency": "SEK"
             },
-            "unit": "kW"
+            "unit": "kW",
+            "parameter": "powerSignature",
+            "pricedPeriod": "P1M"
           }
         ]
       },
@@ -135,12 +137,20 @@
             "recurringPeriods": []
           }
         ]
-      }
+      },
+      "customerParameters": [
+        {
+          "reference": "powerSignature",
+          "name": "Power signature",
+          "unit": "kW",
+          "description": "Operator billing signature normally evaluated at -8 °C; residential-building and other-property products have different monthly rates. The value is obtained externally from the customer, contract or operator; this API declares the dependency and does not supply or calculate it."
+        }
+      ]
     },
     {
       "id": "d3fcbac3-64e7-5cbb-b4cd-95300dcbc2e5",
       "name": "Malmö/Burlöv business – other-properties",
-      "description": "2026 normal tariff; no separate fixed charge listed. Monthly demand rate, not annual. Source: https://www.eon.se/content/dam/eon-se/swe-documents/swe-jamfor-fjarrvarmepriser-malmo-2026.pdf Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md.",
+      "description": "2026 normal tariff; no separate fixed charge listed. Monthly demand rate, not annual. Source: https://www.eon.se/content/dam/eon-se/swe-documents/swe-jamfor-fjarrvarmepriser-malmo-2026.pdf Illustrative UUIDs, product identifier and publication timestamp are not operator-issued. Sources checked through Foundry web search on 2026-12-02; see samples/README.md. Customer-parameter declarations and priced periods follow main at 7bced66ac34be8e0e3d982621a030fcad2c24f59.",
       "published": "2026-01-01T00:00:00+01:00",
       "validPeriod": {
         "fromIncluding": "2026-01-01",
@@ -224,14 +234,14 @@
       "powerPrice": {
         "id": "5b26ef7a-95e9-52de-ac09-986f96aaef7b",
         "name": "Power prices",
-        "description": "signatureDemandKw(main) is an externally supplied operator billing basis, not an API function. This rate is monthly and must not be divided by 12.",
-        "costFunction": "signatureDemandKw(main)*price(main)",
+        "description": "Customer-parameter power quantities. peak(c) resolves the declared parameter. pricedPeriod specifies annual or monthly rates; annual components are divided evenly over twelve monthly billing periods. No peak-identification settings are used.",
+        "costFunction": "sum(peak(c)*price(c))",
         "components": [
           {
             "id": "7ab86e1f-c63c-5669-84ce-eaf9c51ea7fd",
             "name": "Monthly demand charge",
-            "description": "Monthly SEK/kW rate. Operator normally determines demand from the property heat-demand signature at -8 °C; not a monthly measured peak.",
-            "type": "peak",
+            "description": "Customer parameter powerSignature supplies this component quantity in kW. Monthly rate; no division by twelve.",
+            "type": "parameter",
             "reference": "main",
             "validPeriod": {
               "fromIncluding": "2026-01-01",
@@ -242,7 +252,9 @@
               "priceIncVat": 118.875,
               "currency": "SEK"
             },
-            "unit": "kW"
+            "unit": "kW",
+            "parameter": "powerSignature",
+            "pricedPeriod": "P1M"
           }
         ]
       },
@@ -272,7 +284,15 @@
             "recurringPeriods": []
           }
         ]
-      }
+      },
+      "customerParameters": [
+        {
+          "reference": "powerSignature",
+          "name": "Power signature",
+          "unit": "kW",
+          "description": "Operator billing signature normally evaluated at -8 °C; residential-building and other-property products have different monthly rates. The value is obtained externally from the customer, contract or operator; this API declares the dependency and does not supply or calculate it."
+        }
+      ]
     },
     {
       "id": "396de71b-c7a7-54f2-9af7-2c8ada945f87",
