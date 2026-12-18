@@ -9,7 +9,7 @@ __Please note that the provision of data in this API is in a development phase. 
 
 The District Heating Tariff API is based on district heating operators publishing their tariffs according to a shared [API specification](specification/districtheatingtariffapi.json).
 
-See [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md) for how the tariff objects, cost functions, and peak functions work, and [samples/](samples/) for example tariff responses — including a business tariff that uses all four price components (fixed, energy, power, efficiency) modeled on Göteborg Energi's published prices, and a private/residential tariff that has no power or efficiency charge at all.
+See [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md) for how the tariff objects, cost functions, and peak functions work, and [samples/](samples/) for example tariff responses — including a business tariff that uses all four price components (fixed, energy, power, efficiency) modeled on Göteborg Energi's published prices, and a private/residential tariff that has no power or efficiency charge at all. The [operator-specific 2026 samples](samples/README.md#operator-specific-2026-examples) also cover Stockholm Exergi, E.ON, Vattenfall, Kraftringen and Tekniska verken, with source links and explicit limitations for conditional and externally calculated charges.
 
 For a Swedish-language walkthrough of the price components aimed at tariff/pricing specialists (rather than developers) — with references to Göteborg Energi's actual 2026 prices and to the relevant ISO 8601-1 clauses for the date/time/duration formats used — see [PRISPARAMETRAR.md](PRISPARAMETRAR.md).
 
